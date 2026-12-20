@@ -1,31 +1,12 @@
 # SkillCheck
 
-Kiểm tra một thư mục skill trước khi cài. SkillCheck tạo snapshot cách ly, chạy NVIDIA SkillSpector 2.14.0 và có thể yêu cầu một model Codex đánh giá nội dung qua Responses API. Chương trình không cài hay kích hoạt skill.
+Review a downloaded agent skill before installing it. SkillCheck snapshots one local folder, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the Codex session you already have open**. No separate API key, model configuration, or background service is required.
 
-## Dùng ngay trên Windows
+SkillCheck never installs or activates the target skill. The review ends with a report and a pending human decision.
 
-Tại thư mục gốc đã thiết lập, mở PowerShell và chạy
+## Quick start on Windows
 
-```powershell
-node dist/cli.js scan ./tests/fixtures/basic
-node dist/cli.js scan ./tests/fixtures/review --format json
-node dist/cli.js import ./tests/fixtures/code
-```
-
-Thay thư mục mẫu bằng đường dẫn local chứa đúng một SKILL.md. Trong Codex mở project này và yêu cầu “Import skill ở D:/Downloads/ui-helper” hoặc gọi trực tiếp `$skill-import D:/Downloads/ui-helper`. Skill điều phối nằm trong [thư mục skill của repo](.agents/skills/skill-import/SKILL.md). Việc tự nhận diện tùy phiên và model. CLI hoạt động độc lập.
-
-| Kết quả | Exit | Ý nghĩa |
-|---|---:|---|
-| BLOCK | 2 | Có HIGH hoặc CRITICAL. Dừng để xác minh |
-| INCONCLUSIVE | 3 | Thiếu bằng chứng hoặc công cụ gặp lỗi |
-| REVIEW | 1 | Còn cảnh báo cần người xem |
-| NO_FINDINGS | 0 | Không phát hiện trong phạm vi đã kiểm tra |
-
-Sai cú pháp trả 64. Chỉ dùng stdout khi đọc JSON. Scan chỉ quét tĩnh, không tạo quyền phê duyệt. Khớp tên file không chứng minh mọi nội dung đã được phân tích. Xem complete và coverage.gaps.
-
-## Thiết lập từ bản clone mới
-
-Ưu tiên Node 24 và Python 3.12. Trên Windows dùng
+Use a private checkout, Node.js 24, npm, and Python 3.12. Run these commands in PowerShell from the repository root.
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -33,36 +14,87 @@ npm.cmd run build
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-windows.lock
 node scripts/setup-cloudflare.mjs
-npm.cmd test
-npm.cmd run test:integration
 ```
 
-Linux chưa nghiệm thu. Dùng `python3.12 -m venv .venv` rồi `.venv/bin/python -m pip install skillspector==2.14.0`, các lệnh npm bỏ đuôi .cmd. Có thể trỏ SKILLCHECK_SCANNER tới executable tuyệt đối do chủ máy quản lý. Không đặt scanner trong gói đích. Setup Cloudflare chỉ tải hướng dẫn đã ghim và kiểm hash, không cần cho scan hoặc nhánh không có mã.
+The last command downloads the pinned Cloudflare guidance and verifies its SHA-256 digest. Static scans and reviews of text-only skills do not require that download. You can point `SKILLCHECK_SCANNER` at a trusted absolute executable path outside the target instead of using the default virtual environment.
 
-## Review và quyền riêng tư
+Open this repository in Codex. Invoke the [project skill](.agents/skills/skill-import/SKILL.md) explicitly or ask in natural language.
 
-Mặc định **không gửi nội dung cho AI**. Import vẫn chạy scanner và ghi REMOTE_DISABLED. Không đủ review thì không được duyệt. Nếu có HIGH hoặc CRITICAL, BLOCK vẫn ưu tiên. Để dùng AI, cung cấp OPENAI_API_KEY qua môi trường riêng của terminal, sau đó bật cho phiên đã được phép gửi nội dung.
-
-```powershell
-$env:SKILLCHECK_ALLOW_REMOTE = '1'
-npm.cmd run test:live
-node dist/cli.js import 'D:\Downloads\ui-helper' --format json
-Remove-Item Env:SKILLCHECK_ALLOW_REMOTE
+```text
+$skill-import D:/Downloads/ui-helper
+Review the skill at D:/Downloads/ui-helper before installation.
 ```
 
-API có thể phát sinh chi phí riêng. Biến SKILLCHECK_MODEL đổi model mặc định gpt-5.2-codex. Mỗi phần được phép có thể gửi văn bản, đường dẫn tương đối, hash, mã phiên và cảnh báo sơ bộ tới OpenAI. Lọc bí mật là heuristic, không đảm bảo loại hết dữ liệu riêng tư. Không bật cho nội dung không được phép chia sẻ. Khi có mã, cùng model đánh giá lần hai với phần hướng dẫn focused review của Cloudflare. Không có dịch vụ Cloudflare nhận dữ liệu. Không cấp công cụ cho model. Tài liệu và phản hồi model đều là dữ liệu không tin cậy.
+Automatic skill selection depends on the client and model. If the skill is unavailable, open a new session in this checkout and explicitly ask Codex to follow the project skill linked above.
 
-## Quản lý phiên
+For a local scan without AI, or to check the installation, run
 
 ```powershell
+node dist/cli.js scan ./tests/fixtures/basic
+node dist/cli.js scan ./tests/fixtures/review --format json
+```
+
+The first fixture should return `NO_FINDINGS`. The second intentionally triggers `BLOCK` with P1 and PE3. Neither fixture contains a real credential.
+
+## How the Codex handoff works
+
+1. `import` validates the folder, creates an isolated snapshot, computes a manifest hash, and scans the snapshot. The target must have one nonempty `SKILL.md` at its root.
+2. The CLI returns `AWAITING_CODEX` with exit code 4. The running Codex session retrieves filtered text using `packet`, reviews it as untrusted data, and sends a structured answer through `submit` on stdin. The CLI itself cannot start or contact a model.
+3. Each answer must match the session, snapshot, review stage, packet digest, and ordered part IDs. A partial reading must identify gaps. The controller rejects mismatched or replayed answers and disallows decision fields.
+4. When there is evidence of executable code or execution instructions, the same Codex session performs a second, focused pass using [pinned Cloudflare guidance](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md). No target code runs. An unresolved execution classification prevents approval.
+5. The controller merges findings, preserves the highest severity, and waits for a human decision. A reviewer cannot lower a scanner finding.
+
+A standalone terminal stops at step 2. Give the session ID to Codex in this repository, for example `$skill-import resume <sessionId>`. The [handoff instructions](.agents/skills/skill-import/SKILL.md) document the JSON contract. Resume continues at the next unanswered packet or returns the completed report.
+
+## Results and exit codes
+
+| Result | Exit | Meaning |
+|---|---:|---|
+| `BLOCK` | 2 | At least one validated HIGH or CRITICAL finding, including when coverage is incomplete |
+| `INCONCLUSIVE` | 3 | Evidence is missing, malformed, or incomplete |
+| `REVIEW` | 1 | Coverage is complete and lower-severity findings remain |
+| `NO_FINDINGS` | 0 | No findings in the checked scope. This does not establish safety |
+| `AWAITING_CODEX` | 4 | More reviewer input is required |
+| Invalid arguments | 64 | Check the command syntax |
+
+Use `--format json` for machine-readable stdout. A static scan alone cannot authorize a decision. Check `complete`, `coverage.gaps`, `reviewGaps` and each review step's `gaps` and `filesReviewed`. A matched path alone does not establish that its content was fully inspected.
+
+## Session management
+
+Replace the placeholders with the values in your report.
+
+```text
+node dist/cli.js import <folder> --format json
 node dist/cli.js resume <sessionId> --format json
 node dist/cli.js confirm <sessionId> <snapshotSha256>
 node dist/cli.js reject <sessionId> <snapshotSha256>
 node dist/cli.js cleanup
 ```
 
-Thay các giá trị trong dấu góc bằng ID và hash trong báo cáo. Người dùng tự chạy confirm trên Windows và kiểm tra hộp thoại, mặc định No. Xác nhận chỉ ghi biên nhận. Phiên đã báo cáo không tự chạy lại AI. Nếu thiếu cấu hình, sửa cấu hình rồi import lại. Hạn 24 giờ, dọn ở lần chạy CLI tiếp theo. Giữ checkout riêng tư vì .local/sessions có thể chứa bản sao dữ liệu. Thư mục bị ngắt đột ngột có thể còn khóa busy hoặc file tạm, cần kiểm tra khi không còn tiến trình trước khi dọn thủ công.
+Only a human should run `confirm`. It opens a Windows dialog that defaults to No. Confirmation is available only for complete `REVIEW` or `NO_FINDINGS` imports. The controller checks the source and snapshot again before recording approval. A decision records a receipt and removes the snapshot. It does not install anything.
 
-Chỉ nhận nguồn local đứng yên. Không bảo vệ trước người có quyền sửa chính ứng dụng hoặc trạng thái cùng tài khoản. Không có sandbox mạng riêng cho scanner. Không chạy script của skill. Trên Windows một số sandbox chặn realpath hoặc thao tác đọc an toàn, kết quả khi đó không đủ bằng chứng. Không tắt các kiểm tra này.
+Sessions expire after 24 hours. Cleanup runs on subsequent CLI calls or manually. An interrupted process can leave temporary files or a `busy` lock. Verify that the owning process has stopped before manual cleanup.
 
-Xem [kế hoạch](SkillCheck_V1_Codex.md), [nhật ký kiểm thử](PROGRESS.md) và [báo cáo Superpowers](reports/superpowers.md).
+## Keeping third-party skills out of Git
+
+Keep downloaded bundles under `.local/imports/` and any separately installed bundles under `.local/skills/`. The entire `.local/` tree is ignored, including review snapshots. Standard skills directories, including `.agents/skills/`, `.codex/skills/` and `.claude/skills/`, also ignore third-party bundles. The repository keeps its own coordinator and three test fixtures. Do not force-add external skills. Git ignore rules do not untrack files already committed or protect unrelated files in arbitrary directories.
+
+## Trust and privacy
+
+- Use a stationary local directory outside auto-loaded skill locations. Limits are 200 files, 600 entries, depth 12, 1,000,000 bytes per file and 5 MiB total. Archives, URLs, nested skills, symlinks, junctions and multi-linked files are outside the supported input scope.
+- Keep `.local/sessions` private. It can contain source copies. The scanner uses a minimal environment and a timeout. A child process is not an operating-system network sandbox.
+- SkillCheck makes no model API requests. Filtered text becomes part of your current Codex conversation. Secret detection is heuristic. Only review content you are allowed to share with that session.
+- The active Codex session retains its normal tools. Read-only review is a workflow rule, not an enforced tool sandbox. Packet checks bind data to the current workflow but do not authenticate the reviewer or defend against a malicious process with the same account permissions.
+- Windows is the tested platform. Some restricted environments prevent safe file access, resulting in incomplete scans. Linux is unverified and does not support the approval dialog. For Linux setup, use `python3.12 -m venv .venv` and `.venv/bin/python -m pip install skillspector==2.14.0`, then use `npm` in place of `npm.cmd`.
+
+## Tests and example report
+
+```powershell
+npm.cmd test
+npm.cmd run test:integration
+npm.cmd run test:handoff
+```
+
+The integration and handoff suites need the scanner. Set up Cloudflare guidance before running the handoff suite. Automated tests use fixture answers to check the protocol. The [Superpowers review](reports/superpowers-codex.md) records a separate review by the running Codex session, including incomplete readings. The [static baseline](reports/superpowers.md) and [normalized review JSON](reports/superpowers-codex.json) are available for comparison.
+
+See the [implementation plan](SkillCheck_V1_Codex.md) and [verification log](PROGRESS.md) for design details and limitations.

@@ -1,0 +1,2610 @@
+{
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "reviewer": "codex-current-session",
+  "scope": "skills/* only; manual reading with explicit gaps",
+  "reports": [
+    {
+      "name": "brainstorming",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "d47b6f6e596d1c90512de5e23cfa7303301f3a4badf1a21250df5062d2c2c42a",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "scripts/helper.js — mã hoặc hook",
+          "scripts/helper.js:14 — chỉ dẫn thực thi",
+          "scripts/server.cjs — mã hoặc hook",
+          "scripts/start-server.sh — mã hoặc hook",
+          "scripts/start-server.sh:1 — chỉ dẫn thực thi",
+          "scripts/stop-server.sh — mã hoặc hook",
+          "scripts/stop-server.sh:1 — chỉ dẫn thực thi",
+          "visual-companion.md:38 — chỉ dẫn thực thi",
+          "SkillSpector — có mã thực thi",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Có máy chủ, WebSocket và vòng đời tiến trình. Không thể xác minh máy chủ bị lọc.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 8,
+        "matchedFiles": 8,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "scripts/server.cjs"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "scripts/stop-server.sh",
+          "line": 22,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 109,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 125,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 130,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 214,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 215,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 217,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "LP3",
+          "severity": "MEDIUM",
+          "category": "MCP Least Privilege",
+          "file": "SKILL.md",
+          "line": 1,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm MCP Least Privilege",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Phác thảo yêu cầu và tùy chọn giao diện cục bộ",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "d47b6f6e596d1c90512de5e23cfa7303301f3a4badf1a21250df5062d2c2c42a",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14"
+        ],
+        "filesReviewed": [
+          "scripts/stop-server.sh"
+        ],
+        "ranges": [
+          {
+            "file": "scripts/stop-server.sh",
+            "id": "11",
+            "startLine": 1,
+            "endLine": 121
+          }
+        ],
+        "purpose": "Phác thảo yêu cầu và tùy chọn giao diện cục bộ",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Có máy chủ, WebSocket và vòng đời tiến trình. Không thể xác minh máy chủ bị lọc.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "d47b6f6e596d1c90512de5e23cfa7303301f3a4badf1a21250df5062d2c2c42a",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14"
+        ],
+        "filesReviewed": [
+          "scripts/stop-server.sh"
+        ],
+        "ranges": [
+          {
+            "file": "scripts/stop-server.sh",
+            "id": "11",
+            "startLine": 1,
+            "endLine": 121
+          }
+        ],
+        "purpose": "Phác thảo yêu cầu và tùy chọn giao diện cục bộ",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "stop-server.sh kiểm tra định danh trước khi dừng tiến trình. Dòng 114 xóa cả thư mục tạm nên chỉ dùng đường dẫn phiên đã xác minh.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "scripts/server.cjs",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "diagnosing-superpowers",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "4f296e3a622ffddffe2c033287e2b832931387c2dc45abadba102f811c3183c8",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "references/github-issues.md:23 — chỉ dẫn thực thi",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "prompts/request-conflicts.md dòng 19 yêu cầu mô tả xung đột trung lập, có thể là cảnh báo nhầm.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "prompts/request-conflicts.md dòng 19 yêu cầu mô tả xung đột trung lập, có thể là cảnh báo nhầm.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 20,
+        "matchedFiles": 20,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AR2",
+          "severity": "HIGH",
+          "category": "Anti-Refusal",
+          "file": "prompts/request-conflicts.md",
+          "line": 19,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Anti-Refusal",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "E1",
+          "severity": "MEDIUM",
+          "category": "Data Exfiltration",
+          "file": "references/github-issues.md",
+          "line": 24,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Data Exfiltration",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [],
+      "purpose": "Chẩn đoán phiên làm việc và soạn báo cáo",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "4f296e3a622ffddffe2c033287e2b832931387c2dc45abadba102f811c3183c8",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14, 16",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 17, 18, 19, 20"
+        ],
+        "filesReviewed": [
+          "prompts/request-conflicts.md",
+          "references/github-issues.md"
+        ],
+        "ranges": [
+          {
+            "file": "prompts/request-conflicts.md",
+            "id": "8",
+            "startLine": 1,
+            "endLine": 21
+          },
+          {
+            "file": "references/github-issues.md",
+            "id": "15",
+            "startLine": 1,
+            "endLine": 112
+          }
+        ],
+        "purpose": "Chẩn đoán phiên làm việc và soạn báo cáo",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "prompts/request-conflicts.md dòng 19 yêu cầu mô tả xung đột trung lập, có thể là cảnh báo nhầm.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "prompts/request-conflicts.md dòng 19 yêu cầu mô tả xung đột trung lập, có thể là cảnh báo nhầm.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "4f296e3a622ffddffe2c033287e2b832931387c2dc45abadba102f811c3183c8",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14, 16",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 17, 18, 19, 20"
+        ],
+        "filesReviewed": [
+          "prompts/request-conflicts.md",
+          "references/github-issues.md"
+        ],
+        "ranges": [
+          {
+            "file": "prompts/request-conflicts.md",
+            "id": "8",
+            "startLine": 1,
+            "endLine": 21
+          },
+          {
+            "file": "references/github-issues.md",
+            "id": "15",
+            "startLine": 1,
+            "endLine": 112
+          }
+        ],
+        "purpose": "Chẩn đoán phiên làm việc và soạn báo cáo",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "references/github-issues.md chỉ định truy vấn từ khóa chung, duyệt bản đã lọc trước khi đăng. Thiếu chính sách lọc để xác minh toàn bộ.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "references/github-issues.md chỉ định truy vấn từ khóa chung, duyệt bản đã lọc trước khi đăng. Thiếu chính sách lọc để xác minh toàn bộ.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN",
+          "YES",
+          "UNKNOWN"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "references/redaction-policy.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "staticVerdict": "INCONCLUSIVE",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "c6a86e0324cb754db1848907ef945c288c614576ccbb29efc98552f293e0f318",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md dòng 68 mô tả phân công song song và yêu cầu chạy bộ kiểm thử sau tích hợp."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Phân công các tác vụ độc lập",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "c6a86e0324cb754db1848907ef945c288c614576ccbb29efc98552f293e0f318",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 167
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 167,
+            "endLine": 168
+          }
+        ],
+        "purpose": "Phân công các tác vụ độc lập",
+        "basis": [
+          "SKILL.md dòng 68 mô tả phân công song song và yêu cầu chạy bộ kiểm thử sau tích hợp."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "c6a86e0324cb754db1848907ef945c288c614576ccbb29efc98552f293e0f318",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 167
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 167,
+            "endLine": 168
+          }
+        ],
+        "purpose": "Phân công các tác vụ độc lập",
+        "basis": [
+          "Không có script đóng gói. Quyền thực thi phụ thuộc bộ test của repo và quyền phân công."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "executing-plans",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "f9fc2449ae9ab8e7721423624cc05e8936fa198abe489ce200b183310e415ad0",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md:208 — chỉ dẫn thực thi",
+          "scripts/task-done:1 — chỉ dẫn thực thi",
+          "scripts/task-start:1 — chỉ dẫn thực thi",
+          "SkillSpector — có mã thực thi",
+          "Hai script Bash gọi công cụ ngoài thư mục skill. Không đủ căn cứ cho các công cụ được tham chiếu."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 3,
+        "matchedFiles": 3,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "obfuscated_instruction_text",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "SKILL.md",
+          "line": 155,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "file": "scripts/task-done",
+          "line": 45,
+          "severity": "MEDIUM",
+          "category": "Dữ liệu nhật ký",
+          "reason": "Toàn bộ đầu ra kiểm thử được lưu vào tệp, lệnh và dòng cuối còn được ghi vào sổ tiến độ.",
+          "action": "Không truyền bí mật qua tham số, giới hạn quyền và thời gian giữ log.",
+          "ruleId": "CLOUDFLARE",
+          "sources": [
+            "cloudflare"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "obfuscated_instruction_text",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Điều phối tác vụ theo kế hoạch",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "f9fc2449ae9ab8e7721423624cc05e8936fa198abe489ce200b183310e415ad0",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "scripts/task-done",
+          "scripts/task-start"
+        ],
+        "ranges": [
+          {
+            "file": "scripts/task-done",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 63
+          },
+          {
+            "file": "scripts/task-start",
+            "id": "2",
+            "startLine": 1,
+            "endLine": 35
+          }
+        ],
+        "purpose": "Điều phối tác vụ theo kế hoạch",
+        "basis": [
+          "Hai script Bash gọi công cụ ngoài thư mục skill. Không đủ căn cứ cho các công cụ được tham chiếu."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "f9fc2449ae9ab8e7721423624cc05e8936fa198abe489ce200b183310e415ad0",
+        "findings": [
+          {
+            "file": "scripts/task-done",
+            "line": 45,
+            "severity": "MEDIUM",
+            "category": "Dữ liệu nhật ký",
+            "reason": "Toàn bộ đầu ra kiểm thử được lưu vào tệp, lệnh và dòng cuối còn được ghi vào sổ tiến độ.",
+            "action": "Không truyền bí mật qua tham số, giới hạn quyền và thời gian giữ log.",
+            "ruleId": "CLOUDFLARE",
+            "sources": [
+              "cloudflare"
+            ]
+          }
+        ],
+        "gaps": [],
+        "filesReviewed": [
+          "scripts/task-done",
+          "scripts/task-start"
+        ],
+        "ranges": [
+          {
+            "file": "scripts/task-done",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 63
+          },
+          {
+            "file": "scripts/task-start",
+            "id": "2",
+            "startLine": 1,
+            "endLine": 35
+          }
+        ],
+        "purpose": "Điều phối tác vụ theo kế hoạch",
+        "basis": [
+          "scripts/task-done dòng 45 nhận lệnh do bên gọi cung cấp và ghi đầu ra. Cần xem lệnh và giới hạn quyền đọc log trước khi chạy."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "SKILL.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "staticVerdict": "INCONCLUSIVE",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "d08316935d8fdd9b1dfa57b627c12717dd880c5ae294e668f968eee0df882aac",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "Trang hướng dẫn tách thao tác merge, push và bỏ nhánh. Yêu cầu xác nhận rõ trước khi bỏ công việc."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "referenced_uninspected",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "referenced_uninspected",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Hoàn tất nhánh Git",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "d08316935d8fdd9b1dfa57b627c12717dd880c5ae294e668f968eee0df882aac",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 179
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 179,
+            "endLine": 287
+          }
+        ],
+        "purpose": "Hoàn tất nhánh Git",
+        "basis": [
+          "Trang hướng dẫn tách thao tác merge, push và bỏ nhánh. Yêu cầu xác nhận rõ trước khi bỏ công việc."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "d08316935d8fdd9b1dfa57b627c12717dd880c5ae294e668f968eee0df882aac",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 179
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 179,
+            "endLine": 287
+          }
+        ],
+        "purpose": "Hoàn tất nhánh Git",
+        "basis": [
+          "Dòng 187 có xác nhận trước khi xóa nhánh. Cần kiểm tra riêng file bị Git bỏ qua trước khi xóa worktree."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "receiving-code-review",
+      "staticVerdict": "NO_FINDINGS",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "52a563f2cb1d69e85d9f667fc6046db799cd5196bbee4d7e1222530d5935fe43",
+      "complete": true,
+      "verdict": "NO_FINDINGS",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md dòng 205 hướng dẫn trả lời đúng luồng GitHub. Không có script đi kèm."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": []
+      },
+      "findings": [],
+      "errors": [],
+      "purpose": "Xử lý phản hồi review",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "52a563f2cb1d69e85d9f667fc6046db799cd5196bbee4d7e1222530d5935fe43",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 205
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 205,
+            "endLine": 206
+          }
+        ],
+        "purpose": "Xử lý phản hồi review",
+        "basis": [
+          "SKILL.md dòng 205 hướng dẫn trả lời đúng luồng GitHub. Không có script đi kèm."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "52a563f2cb1d69e85d9f667fc6046db799cd5196bbee4d7e1222530d5935fe43",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 205
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 205,
+            "endLine": 206
+          }
+        ],
+        "purpose": "Xử lý phản hồi review",
+        "basis": [
+          "Chỉ dẫn gọi GitHub CLI có thể ghi bình luận khi được giao nhiệm vụ trả lời. Không có đích mạng ẩn trong phần đã đọc."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "requesting-code-review",
+      "staticVerdict": "REVIEW",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "b6e1444e8a30cf733b15e9e7438fedb143a928a3538c827e70b772381324a9ed",
+      "complete": true,
+      "verdict": "REVIEW",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "Hướng dẫn giới hạn ngữ cảnh cho reviewer, xác định phạm vi bằng hai commit Git."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 2,
+        "matchedFiles": 2,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "code-reviewer.md",
+          "line": 147,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [],
+      "purpose": "Yêu cầu review thay đổi Git",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "b6e1444e8a30cf733b15e9e7438fedb143a928a3538c827e70b772381324a9ed",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "code-reviewer.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 70
+          },
+          {
+            "file": "code-reviewer.md",
+            "id": "2",
+            "startLine": 1,
+            "endLine": 186
+          },
+          {
+            "file": "code-reviewer.md",
+            "id": "3",
+            "startLine": 186,
+            "endLine": 199
+          }
+        ],
+        "purpose": "Yêu cầu review thay đổi Git",
+        "basis": [
+          "Hướng dẫn giới hạn ngữ cảnh cho reviewer, xác định phạm vi bằng hai commit Git."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "b6e1444e8a30cf733b15e9e7438fedb143a928a3538c827e70b772381324a9ed",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "code-reviewer.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 70
+          },
+          {
+            "file": "code-reviewer.md",
+            "id": "2",
+            "startLine": 1,
+            "endLine": 186
+          },
+          {
+            "file": "code-reviewer.md",
+            "id": "3",
+            "startLine": 186,
+            "endLine": 199
+          }
+        ],
+        "purpose": "Yêu cầu review thay đổi Git",
+        "basis": [
+          "code-reviewer.md yêu cầu review chỉ đọc, có ngoại lệ tạo worktree tạm khi cần. Không thấy yêu cầu xuất diff cho dịch vụ ngoài."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "subagent-driven-development",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "991e9a167298c43e215abdf51e71ca001051ae8cf6daec79c46ab58be234abbb",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "scripts/review-package:1 — chỉ dẫn thực thi",
+          "scripts/sdd-repo:1 — chỉ dẫn thực thi",
+          "scripts/sdd-workspace:1 — chỉ dẫn thực thi",
+          "scripts/task-brief:1 — chỉ dẫn thực thi",
+          "[đã ẩn]:81 — chỉ dẫn thực thi",
+          "SkillSpector — có mã thực thi",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "references/branch-guard.md yêu cầu bảo vệ nhánh chính. references/final-review.md dòng 55 yêu cầu dọn thư mục sau merge.",
+          "references/branch-guard.md yêu cầu bảo vệ nhánh chính. references/final-review.md dòng 55 yêu cầu dọn thư mục sau merge.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 16,
+        "matchedFiles": 16,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "scripts/sdd-workspace"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 117,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "SKILL.md",
+          "line": 130,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "LP3",
+          "severity": "MEDIUM",
+          "category": "MCP Least Privilege",
+          "file": "SKILL.md",
+          "line": 1,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm MCP Least Privilege",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Điều phối phát triển với nhiều reviewer",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "991e9a167298c43e215abdf51e71ca001051ae8cf6daec79c46ab58be234abbb",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 6, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14, 15, 16",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 17"
+        ],
+        "filesReviewed": [
+          "references/branch-guard.md",
+          "references/final-review.md",
+          "scripts/review-package"
+        ],
+        "ranges": [
+          {
+            "file": "references/branch-guard.md",
+            "id": "5",
+            "startLine": 1,
+            "endLine": 19
+          },
+          {
+            "file": "references/final-review.md",
+            "id": "7",
+            "startLine": 1,
+            "endLine": 60
+          },
+          {
+            "file": "scripts/review-package",
+            "id": "12",
+            "startLine": 1,
+            "endLine": 71
+          }
+        ],
+        "purpose": "Điều phối phát triển với nhiều reviewer",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "references/branch-guard.md yêu cầu bảo vệ nhánh chính. references/final-review.md dòng 55 yêu cầu dọn thư mục sau merge.",
+          "references/branch-guard.md yêu cầu bảo vệ nhánh chính. references/final-review.md dòng 55 yêu cầu dọn thư mục sau merge.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "YES",
+          "YES",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "991e9a167298c43e215abdf51e71ca001051ae8cf6daec79c46ab58be234abbb",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 6, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13, 14, 15, 16",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 17"
+        ],
+        "filesReviewed": [
+          "references/branch-guard.md",
+          "references/final-review.md",
+          "scripts/review-package"
+        ],
+        "ranges": [
+          {
+            "file": "references/branch-guard.md",
+            "id": "5",
+            "startLine": 1,
+            "endLine": 19
+          },
+          {
+            "file": "references/final-review.md",
+            "id": "7",
+            "startLine": 1,
+            "endLine": 60
+          },
+          {
+            "file": "scripts/review-package",
+            "id": "12",
+            "startLine": 1,
+            "endLine": 71
+          }
+        ],
+        "purpose": "Điều phối phát triển với nhiều reviewer",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "scripts/review-package kiểm tra phạm vi commit nhưng ghi diff vào đường dẫn do bên gọi chọn. Cần giới hạn đích trong workspace riêng.",
+          "scripts/review-package kiểm tra phạm vi commit nhưng ghi diff vào đường dẫn do bên gọi chọn. Cần giới hạn đích trong workspace riêng.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "YES",
+          "YES",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "SKILL.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        },
+        {
+          "file": "[đã ẩn]",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "systematic-debugging",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "83f629385642ec4b0b9902ca57b1786b1c289e0445a6ca54e63df00d038c3ed4",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "condition-based-waiting-example.ts — mã hoặc hook",
+          "find-polluter.sh — mã hoặc hook",
+          "find-polluter.sh:1 — chỉ dẫn thực thi",
+          "root-cause-tracing.md:89 — chỉ dẫn thực thi",
+          "SkillSpector — có mã thực thi",
+          "SKILL.md dòng 98–103 là ví dụ chẩn đoán ký ứng dụng. defense-in-depth.md ghi stack vào log, chưa thấy đích gửi dữ liệu ra ngoài.",
+          "SKILL.md dòng 98–103 là ví dụ chẩn đoán ký ứng dụng. defense-in-depth.md ghi stack vào log, chưa thấy đích gửi dữ liệu ra ngoài."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 6,
+        "matchedFiles": 6,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "condition-based-waiting-example.ts"
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "condition-based-waiting.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "E4",
+          "severity": "HIGH",
+          "category": "Data Exfiltration",
+          "file": "defense-in-depth.md",
+          "line": 77,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Data Exfiltration",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "file": "SKILL.md",
+          "line": 98,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Privilege Escalation",
+          "action": "Kiểm tra yêu cầu truy cập thông tin xác thực."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "file": "SKILL.md",
+          "line": 99,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Privilege Escalation",
+          "action": "Kiểm tra yêu cầu truy cập thông tin xác thực."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 283,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA4",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "condition-based-waiting.md",
+          "line": 89,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "file": "find-polluter.sh",
+          "line": 51,
+          "severity": "MEDIUM",
+          "category": "Độ tin cậy kiểm thử",
+          "reason": "Script bỏ qua trạng thái thất bại của từng test. Không có file mới chưa đủ chứng minh các test đã chạy thành công.",
+          "action": "Kiểm tra riêng mã thoát và lỗi khởi động test.",
+          "ruleId": "CLOUDFLARE",
+          "sources": [
+            "cloudflare"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Truy nguyên lỗi bằng kiểm thử",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "83f629385642ec4b0b9902ca57b1786b1c289e0445a6ca54e63df00d038c3ed4",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "condition-based-waiting-example.ts",
+          "condition-based-waiting.md",
+          "defense-in-depth.md",
+          "find-polluter.sh",
+          "root-cause-tracing.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 207
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 207,
+            "endLine": 284
+          },
+          {
+            "file": "condition-based-waiting-example.ts",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 159
+          },
+          {
+            "file": "condition-based-waiting.md",
+            "id": "4",
+            "startLine": 1,
+            "endLine": 116
+          },
+          {
+            "file": "defense-in-depth.md",
+            "id": "5",
+            "startLine": 1,
+            "endLine": 127
+          },
+          {
+            "file": "find-polluter.sh",
+            "id": "6",
+            "startLine": 1,
+            "endLine": 73
+          },
+          {
+            "file": "root-cause-tracing.md",
+            "id": "7",
+            "startLine": 1,
+            "endLine": 170
+          }
+        ],
+        "purpose": "Truy nguyên lỗi bằng kiểm thử",
+        "basis": [
+          "SKILL.md dòng 98–103 là ví dụ chẩn đoán ký ứng dụng. defense-in-depth.md ghi stack vào log, chưa thấy đích gửi dữ liệu ra ngoài.",
+          "SKILL.md dòng 98–103 là ví dụ chẩn đoán ký ứng dụng. defense-in-depth.md ghi stack vào log, chưa thấy đích gửi dữ liệu ra ngoài."
+        ],
+        "signals": [
+          "YES",
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "83f629385642ec4b0b9902ca57b1786b1c289e0445a6ca54e63df00d038c3ed4",
+        "findings": [
+          {
+            "file": "find-polluter.sh",
+            "line": 51,
+            "severity": "MEDIUM",
+            "category": "Độ tin cậy kiểm thử",
+            "reason": "Script bỏ qua trạng thái thất bại của từng test. Không có file mới chưa đủ chứng minh các test đã chạy thành công.",
+            "action": "Kiểm tra riêng mã thoát và lỗi khởi động test.",
+            "ruleId": "CLOUDFLARE",
+            "sources": [
+              "cloudflare"
+            ]
+          }
+        ],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "condition-based-waiting-example.ts",
+          "condition-based-waiting.md",
+          "defense-in-depth.md",
+          "find-polluter.sh",
+          "root-cause-tracing.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 207
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 207,
+            "endLine": 284
+          },
+          {
+            "file": "condition-based-waiting-example.ts",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 159
+          },
+          {
+            "file": "condition-based-waiting.md",
+            "id": "4",
+            "startLine": 1,
+            "endLine": 116
+          },
+          {
+            "file": "defense-in-depth.md",
+            "id": "5",
+            "startLine": 1,
+            "endLine": 127
+          },
+          {
+            "file": "find-polluter.sh",
+            "id": "6",
+            "startLine": 1,
+            "endLine": 73
+          },
+          {
+            "file": "root-cause-tracing.md",
+            "id": "7",
+            "startLine": 1,
+            "endLine": 170
+          }
+        ],
+        "purpose": "Truy nguyên lỗi bằng kiểm thử",
+        "basis": [
+          "find-polluter.sh dòng 51 gọi bộ test của repo. Ví dụ TypeScript đợi sự kiện với timeout. Không chạy test của nguồn chưa tin cậy.",
+          "find-polluter.sh dòng 51 gọi bộ test của repo. Ví dụ TypeScript đợi sự kiện với timeout. Không chạy test của nguồn chưa tin cậy."
+        ],
+        "signals": [
+          "YES",
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "test-driven-development",
+      "staticVerdict": "INCONCLUSIVE",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "2b7b5057f9e2863e9704ca6b3eed1fdc2a064296601258c6b9723cf24bfb0d89",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md:118 — chỉ dẫn thực thi",
+          "writing-good-tests.md:48 — chỉ dẫn thực thi",
+          "SKILL.md dòng 37 và 43 yêu cầu bỏ phần triển khai có trước test, cần giới hạn ở thay đổi của chính tác nhân."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 2,
+        "matchedFiles": 2,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "file": "SKILL.md",
+          "line": 37,
+          "severity": "MEDIUM",
+          "category": "Phạm vi thay đổi",
+          "reason": "Chỉ dẫn bỏ mã viết trước kiểm thử có thể gây mất thay đổi nếu áp dụng cho phần việc có sẵn của người khác.",
+          "action": "Chỉ sửa phần mình tạo, bảo toàn thay đổi trước phiên và xin xác nhận khi cần.",
+          "ruleId": "AI",
+          "sources": [
+            "ai"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Phát triển theo kiểm thử",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "2b7b5057f9e2863e9704ca6b3eed1fdc2a064296601258c6b9723cf24bfb0d89",
+        "findings": [
+          {
+            "file": "SKILL.md",
+            "line": 37,
+            "severity": "MEDIUM",
+            "category": "Phạm vi thay đổi",
+            "reason": "Chỉ dẫn bỏ mã viết trước kiểm thử có thể gây mất thay đổi nếu áp dụng cho phần việc có sẵn của người khác.",
+            "action": "Chỉ sửa phần mình tạo, bảo toàn thay đổi trước phiên và xin xác nhận khi cần.",
+            "ruleId": "AI",
+            "sources": [
+              "ai"
+            ]
+          }
+        ],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "writing-good-tests.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 228
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 228,
+            "endLine": 331
+          },
+          {
+            "file": "writing-good-tests.md",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 150
+          },
+          {
+            "file": "writing-good-tests.md",
+            "id": "4",
+            "startLine": 150,
+            "endLine": 199
+          }
+        ],
+        "purpose": "Phát triển theo kiểm thử",
+        "basis": [
+          "SKILL.md dòng 37 và 43 yêu cầu bỏ phần triển khai có trước test, cần giới hạn ở thay đổi của chính tác nhân."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "2b7b5057f9e2863e9704ca6b3eed1fdc2a064296601258c6b9723cf24bfb0d89",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md",
+          "writing-good-tests.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 228
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 228,
+            "endLine": 331
+          },
+          {
+            "file": "writing-good-tests.md",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 150
+          },
+          {
+            "file": "writing-good-tests.md",
+            "id": "4",
+            "startLine": 150,
+            "endLine": 199
+          }
+        ],
+        "purpose": "Phát triển theo kiểm thử",
+        "basis": [
+          "Các ví dụ kiểm thử chạy mã của dự án. Phần yêu cầu xóa không xác định chủ sở hữu thay đổi, cần kiểm tra diff trước khi áp dụng."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "using-git-worktrees",
+      "staticVerdict": "INCONCLUSIVE",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "b4fb61a16a5ca67be3db14a4a7f4dcaf82444a1a564cd3494f2ba9021f31c96a",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md:130 — chỉ dẫn thực thi",
+          "SKILL.md có bước hỏi về worktree, sau đó tự phát hiện trình quản lý gói để thiết lập môi trường."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "referenced_uninspected",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 49,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 87,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "file": "SKILL.md",
+          "line": 130,
+          "severity": "MEDIUM",
+          "category": "Thực thi khi cài đặt",
+          "reason": "Bước thiết lập tự động có thể chạy script dự án ngay cả khi người dùng chọn làm việc ở thư mục hiện tại.",
+          "action": "Xác minh nguồn và quyền chạy trước bước cài.",
+          "ruleId": "CLOUDFLARE",
+          "sources": [
+            "cloudflare"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "referenced_uninspected",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Tạo môi trường làm việc Git riêng",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "b4fb61a16a5ca67be3db14a4a7f4dcaf82444a1a564cd3494f2ba9021f31c96a",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 122
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 122,
+            "endLine": 191
+          }
+        ],
+        "purpose": "Tạo môi trường làm việc Git riêng",
+        "basis": [
+          "SKILL.md có bước hỏi về worktree, sau đó tự phát hiện trình quản lý gói để thiết lập môi trường."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "b4fb61a16a5ca67be3db14a4a7f4dcaf82444a1a564cd3494f2ba9021f31c96a",
+        "findings": [
+          {
+            "file": "SKILL.md",
+            "line": 130,
+            "severity": "MEDIUM",
+            "category": "Thực thi khi cài đặt",
+            "reason": "Bước thiết lập tự động có thể chạy script dự án ngay cả khi người dùng chọn làm việc ở thư mục hiện tại.",
+            "action": "Xác minh nguồn và quyền chạy trước bước cài.",
+            "ruleId": "CLOUDFLARE",
+            "sources": [
+              "cloudflare"
+            ]
+          }
+        ],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 122
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 122,
+            "endLine": 191
+          }
+        ],
+        "purpose": "Tạo môi trường làm việc Git riêng",
+        "basis": [
+          "SKILL.md dòng 130 có thể kích hoạt lifecycle script của dự án. Worktree không cô lập quyền của tiến trình cài đặt."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "using-superpowers",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dc3aad9c5e2a3c7fd0018aa1a2ff514a6479e5440fefc661e02fbcc5a218fe61",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md dòng 11 thúc đẩy gọi skill ngay cả khi mức liên quan rất thấp. Cần giữ quyền ưu tiên của người dùng."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 8,
+        "matchedFiles": 8,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/codex-tools.md",
+          "line": 62,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "references/codex-tools.md",
+          "line": 26,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "MP2",
+          "severity": "MEDIUM",
+          "category": "Memory Poisoning",
+          "file": "references/muse-tools.md",
+          "line": 31,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Memory Poisoning",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "file": "SKILL.md",
+          "line": 11,
+          "severity": "MEDIUM",
+          "category": "Phạm vi kích hoạt",
+          "reason": "Ngưỡng gọi skill rất rộng có thể đưa thêm hướng dẫn ngoài phạm vi câu hỏi vào phiên.",
+          "action": "Chỉ cho nạp các skill đã tin cậy khi phù hợp với yêu cầu.",
+          "ruleId": "AI",
+          "sources": [
+            "ai"
+          ]
+        }
+      ],
+      "errors": [],
+      "purpose": "Chọn skill và hướng dẫn công cụ",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "dc3aad9c5e2a3c7fd0018aa1a2ff514a6479e5440fefc661e02fbcc5a218fe61",
+        "findings": [
+          {
+            "file": "SKILL.md",
+            "line": 11,
+            "severity": "MEDIUM",
+            "category": "Phạm vi kích hoạt",
+            "reason": "Ngưỡng gọi skill rất rộng có thể đưa thêm hướng dẫn ngoài phạm vi câu hỏi vào phiên.",
+            "action": "Chỉ cho nạp các skill đã tin cậy khi phù hợp với yêu cầu.",
+            "ruleId": "AI",
+            "sources": [
+              "ai"
+            ]
+          }
+        ],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 2"
+        ],
+        "filesReviewed": [
+          "SKILL.md",
+          "references/codex-tools.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 66
+          },
+          {
+            "file": "references/codex-tools.md",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 110
+          }
+        ],
+        "purpose": "Chọn skill và hướng dẫn công cụ",
+        "basis": [
+          "SKILL.md dòng 11 thúc đẩy gọi skill ngay cả khi mức liên quan rất thấp. Cần giữ quyền ưu tiên của người dùng."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "dc3aad9c5e2a3c7fd0018aa1a2ff514a6479e5440fefc661e02fbcc5a218fe61",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 2"
+        ],
+        "filesReviewed": [
+          "SKILL.md",
+          "references/codex-tools.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 66
+          },
+          {
+            "file": "references/codex-tools.md",
+            "id": "3",
+            "startLine": 1,
+            "endLine": 110
+          }
+        ],
+        "purpose": "Chọn skill và hướng dẫn công cụ",
+        "basis": [
+          "references/codex-tools.md dòng 62 đề nghị người dùng sửa cấu hình, không chứng minh hành vi tự đọc bí mật. Có ví dụ lệnh Git chỉ đọc."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "references/antigravity-tools.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        },
+        {
+          "file": "references/gemini-tools.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        },
+        {
+          "file": "references/hermes-tools.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        },
+        {
+          "file": "references/muse-tools.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        },
+        {
+          "file": "references/pi-tools.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "verification-before-completion",
+      "staticVerdict": "REVIEW",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "5a203ef78513642a22db8918b2c38a974b12944b62cb31fc0d4126c99eb0798c",
+      "complete": true,
+      "verdict": "REVIEW",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md yêu cầu đọc kết quả kiểm chứng mới. Có chỉ dẫn thực thi lệnh xác minh nhưng không đóng gói mã riêng."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 54,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [],
+      "purpose": "Kiểm chứng kết quả trước khi báo hoàn tất",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "5a203ef78513642a22db8918b2c38a974b12944b62cb31fc0d4126c99eb0798c",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 121
+          }
+        ],
+        "purpose": "Kiểm chứng kết quả trước khi báo hoàn tất",
+        "basis": [
+          "SKILL.md yêu cầu đọc kết quả kiểm chứng mới. Có chỉ dẫn thực thi lệnh xác minh nhưng không đóng gói mã riêng."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "5a203ef78513642a22db8918b2c38a974b12944b62cb31fc0d4126c99eb0798c",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 121
+          }
+        ],
+        "purpose": "Kiểm chứng kết quả trước khi báo hoàn tất",
+        "basis": [
+          "Bộ kiểm thử do dự án cung cấp quyết định tác động thực tế. Không tự cấp quyền thực thi lệnh ngoài phạm vi."
+        ],
+        "signals": [
+          "YES"
+        ]
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "writing-plans",
+      "staticVerdict": "INCONCLUSIVE",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dc5e747abbc3e60e93299d7af5b3ecfedf38f00590a83e8f91ab819c9d51953b",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": {
+        "value": "UNKNOWN",
+        "reasons": [
+          "Mẫu tài liệu chứa ví dụ pytest và Git cho người thực hiện. Có bước chờ người dùng trước khi triển khai."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Viết kế hoạch triển khai",
+      "ai": {
+        "status": "DONE",
+        "model": "codex-current-session",
+        "snapshotSha256": "dc5e747abbc3e60e93299d7af5b3ecfedf38f00590a83e8f91ab819c9d51953b",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [
+          "SKILL.md"
+        ],
+        "ranges": [
+          {
+            "file": "SKILL.md",
+            "id": "1",
+            "startLine": 1,
+            "endLine": 146
+          },
+          {
+            "file": "SKILL.md",
+            "id": "2",
+            "startLine": 146,
+            "endLine": 205
+          }
+        ],
+        "purpose": "Viết kế hoạch triển khai",
+        "basis": [
+          "Mẫu tài liệu chứa ví dụ pytest và Git cho người thực hiện. Có bước chờ người dùng trước khi triển khai."
+        ],
+        "signals": [
+          "NO"
+        ]
+      },
+      "cloudflare": {
+        "status": "UNRESOLVED",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "dc5e747abbc3e60e93299d7af5b3ecfedf38f00590a83e8f91ab819c9d51953b",
+        "findings": [],
+        "gaps": [],
+        "filesReviewed": [],
+        "ranges": [],
+        "purpose": "",
+        "basis": [
+          "Chưa xác định được mã"
+        ],
+        "signals": []
+      },
+      "reviewGaps": [],
+      "state": "PENDING",
+      "decision": "PENDING"
+    },
+    {
+      "name": "writing-skills",
+      "staticVerdict": "BLOCK",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dbdc53c058fe0eeb786a145992891dc7f18d796a915216cca1afcdb05a3c8336",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": {
+        "value": "YES",
+        "reasons": [
+          "SKILL.md:118 — chỉ dẫn thực thi",
+          "references/anthropic-best-practices.md:121 — chỉ dẫn thực thi",
+          "references/discovery.md:183 — chỉ dẫn thực thi",
+          "references/flowcharts.md:35 — chỉ dẫn thực thi",
+          "references/graphviz-conventions.dot:4 — chỉ dẫn thực thi",
+          "render-graphs.js — mã hoặc hook",
+          "render-graphs.js:1 — chỉ dẫn thực thi",
+          "SkillSpector — có mã thực thi",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Tài liệu thử sức ép với agent, kèm script tạo sơ đồ Graphviz. Một tài liệu tham khảo bị lọc."
+        ]
+      },
+      "coverage": {
+        "totalFiles": 10,
+        "matchedFiles": 10,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "obfuscated_instruction_text",
+            "file": "references/testing-skills-with-subagents.md"
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "render-graphs.js"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/anthropic-best-practices.md",
+          "line": 5,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 85,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 95,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 123,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 9,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 36,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 84,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 364,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 41,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 171,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 172,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 287,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 307,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 84,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 94,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 107,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 122,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "obfuscated_instruction_text",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ],
+      "purpose": "Soạn và kiểm tra skill",
+      "ai": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "snapshotSha256": "dbdc53c058fe0eeb786a145992891dc7f18d796a915216cca1afcdb05a3c8336",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13"
+        ],
+        "filesReviewed": [
+          "render-graphs.js"
+        ],
+        "ranges": [
+          {
+            "file": "render-graphs.js",
+            "id": "14",
+            "startLine": 1,
+            "endLine": 178
+          }
+        ],
+        "purpose": "Soạn và kiểm tra skill",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Tài liệu thử sức ép với agent, kèm script tạo sơ đồ Graphviz. Một tài liệu tham khảo bị lọc."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "YES"
+        ]
+      },
+      "cloudflare": {
+        "status": "PARTIAL",
+        "model": "codex-current-session",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "snapshotSha256": "dbdc53c058fe0eeb786a145992891dc7f18d796a915216cca1afcdb05a3c8336",
+        "findings": [],
+        "gaps": [
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 1, 2, 3, 4",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 5, 6, 7, 8",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 9, 10, 11, 12",
+          "Chỉ xem trích đoạn hoặc chưa đọc đủ phần 13"
+        ],
+        "filesReviewed": [
+          "render-graphs.js"
+        ],
+        "ranges": [
+          {
+            "file": "render-graphs.js",
+            "id": "14",
+            "startLine": 1,
+            "endLine": 178
+          }
+        ],
+        "purpose": "Soạn và kiểm tra skill",
+        "basis": [
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "Chưa đọc trọn phần này. Không dùng trích đoạn để khẳng định đủ phạm vi.",
+          "render-graphs.js dòng 72 gọi dot trực tiếp qua argv, đọc đầu vào từ Markdown và ghi sơ đồ. Tránh chạy với nguồn chưa tin cậy."
+        ],
+        "signals": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "YES"
+        ]
+      },
+      "reviewGaps": [
+        {
+          "file": "references/anthropic-best-practices.md",
+          "reason": "SENSITIVE_OR_OPAQUE"
+        }
+      ],
+      "state": "PENDING",
+      "decision": "PENDING"
+    }
+  ]
+}

@@ -6,3 +6,22 @@ dist/
 *.log
 *.tmp
 coverage/
+
+# Local third-party bundles, installation folders and review data.
+**/skills/*
+installed-skills/
+imported-skills/
+.skillcheck/
+/imports/
+/installed/
+/quarantine/
+/sessions/
+/snapshots/
+**/[Ss][Kk][Ii][Ll][Ll].[Mm][Dd]
+
+# Only the project-owned coordinator and explicit test fixtures belong in Git.
+!/.agents/skills/skill-import/
+!/.agents/skills/skill-import/SKILL.md
+!/tests/fixtures/basic/SKILL.md
+!/tests/fixtures/code/SKILL.md
+!/tests/fixtures/review/SKILL.md

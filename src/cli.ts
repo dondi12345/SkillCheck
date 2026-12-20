@@ -8,10 +8,25 @@ const fmt = args.indexOf("--format");
 const format = fmt < 0 ? "text" : args.splice(fmt, 2)[1];
 const [cmd, target, hash] = args;
 const usage =
-  "skillcheck scan|import <dir> hoặc resume <id> hoặc confirm|reject <id> <sha256> hoặc cleanup [--format text|json]";
+  "skillcheck scan|import <dir> hoặc resume|packet|submit <id> hoặc confirm|reject <id> <sha256> hoặc cleanup [--format text|json]";
 function display(r: any) {
   if (format === "json") {
     console.log(JSON.stringify(r));
+    return;
+  }
+  if (r.state === "AWAITING_CODEX" && !r.packet) {
+    console.log(
+      "Chờ Codex review",
+      r.stage,
+      "· phiên",
+      r.sessionId,
+      "· sơ bộ",
+      r.preliminaryVerdict,
+    );
+    console.log(
+      "Mở phiên Codex tại dự án và yêu cầu $skill-import tiếp tục phiên",
+      r.sessionId,
+    );
     return;
   }
   if (!r.verdict) {
@@ -82,6 +97,8 @@ try {
       scan: 2,
       import: 2,
       resume: 2,
+      packet: 2,
+      submit: 2,
       cleanup: 1,
       confirm: 3,
       reject: 3,
@@ -94,23 +111,47 @@ try {
     "USAGE",
   );
   const expired = await sweep();
+  async function input() {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of process.stdin) {
+      size += chunk.length;
+      check(size <= 65536, "REPLY_TOO_LARGE");
+      chunks.push(chunk);
+    }
+    try {
+      return JSON.parse(
+        Buffer.concat(chunks)
+          .toString("utf8")
+          .replace(/^\uFEFF/, ""),
+      );
+    } catch {
+      throw Error("INVALID_JSON");
+    }
+  }
   const result =
     cmd === "scan"
       ? await scanSkill(target!)
       : cmd === "import"
         ? await resume(start(target!))
-        : cmd === "resume"
-          ? await resume(target!)
-          : cmd === "cleanup"
-            ? { expired }
-            : await decide(target!, hash!, cmd === "confirm");
+        : cmd === "packet"
+          ? await resume(target!, undefined, { packet: true })
+          : cmd === "submit"
+            ? await resume(target!, undefined, { submit: await input() })
+            : cmd === "resume"
+              ? await resume(target!)
+              : cmd === "cleanup"
+                ? { expired }
+                : await decide(target!, hash!, cmd === "confirm");
   display(result);
   process.exitCode =
-    "verdict" in result
-      ? exits[result.verdict]
-      : "decision" in result && result.decision === "EXPIRED"
-        ? 3
-        : 0;
+    "state" in result && result.state === "AWAITING_CODEX"
+      ? 4
+      : "verdict" in result
+        ? exits[result.verdict]
+        : "decision" in result && result.decision === "EXPIRED"
+          ? 3
+          : 0;
 } catch (e) {
   const code = errorCode(e);
   if (code === "USAGE") {

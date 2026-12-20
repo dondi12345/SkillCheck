@@ -10,7 +10,7 @@
     "build": "tsc",
     "test": "node --test tests/unit.test.mjs",
     "test:integration": "node --test tests/integration.test.mjs",
-    "test:live": "node --test tests/live.test.mjs",
+    "test:handoff": "node --test tests/handoff.test.mjs",
     "skillcheck": "node dist/cli.js"
   },
   "dependencies": {

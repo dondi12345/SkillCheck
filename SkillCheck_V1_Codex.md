@@ -8,8 +8,8 @@ Nhận một thư mục local đứng yên có SKILL.md ở gốc. Cách ly, ki�
 
 - Windows là nền tảng nghiệm thu chính. Dùng Node 24, TypeScript strict ESM, Zod, node:test và venv Python 3.12. Hỗ trợ lệnh CLI trên Node 20.17 hiện có. Khóa npm và dependency Python cho Windows.
 - Kiểm tra SkillSpector 2.14.0 trên mẫu vô hại và mẫu văn bản P1, PE3. Windows không hỗ trợ ghi --output an toàn nên nhận JSON qua stdout có giới hạn. Giữ phát hiện hợp lệ cả khi scanner trả mã 1. Nếu sandbox chặn mở file an toàn, không hạ yêu cầu kiểm tra.
-- Kiểm tra riêng khả năng gọi skill bằng prompt tiếng Việt, API thật cho nhánh YES và NO, và giao diện phê duyệt. Không coi mock là xác nhận tích hợp thật. Khi chưa đủ bằng chứng, không chấp nhận phê duyệt.
-- Codex chỉ điều phối. AI sử dụng Responses API, model Codex riêng, không tool, không lưu response phía API theo cờ store=false. Không tái sử dụng quyền CLI, MCP hay quyền shell. Không dùng thông tin đăng nhập của ứng dụng thay cho API key.
+- Kiểm tra riêng khả năng gọi skill bằng prompt tiếng Việt, phiên Codex thật cho nhánh YES và NO, và giao diện phê duyệt. Không coi mock là xác nhận tích hợp thật. Khi chưa đủ bằng chứng, không chấp nhận phê duyệt.
+- Chính phiên Codex hiện tại điều phối và review. Import và resume thông báo AWAITING_CODEX khi cần nhận định. Packet chỉ trả dữ liệu đã lọc, submit nhận JSON qua stdin. CLI không gọi model riêng. Giới hạn tool của reviewer là quy ước làm việc, không phải sandbox độc lập.
 
 ## M1 — Chính sách
 
@@ -27,16 +27,16 @@ Dùng executable tuyệt đối ngoài nguồn, argv riêng, không shell, khôn
 
 ## M4 và M5 — Review có giới hạn
 
-- Luôn thử AI sau quét kể cả khi không có issue. Chỉ gửi khi chủ máy đã bật quyền từ xa. Chặn cả file nếu nghi có bí mật, nhị phân hoặc không đọc được. Lọc heuristic không phát hiện được mọi bí mật. Không bật với nguồn riêng tư chưa được phép.
-- Chia mỗi phần tối đa 6.000 đơn vị UTF-16, tối đa bốn phần/yêu cầu và 192.000 byte nội dung mỗi lượt review. Đây là ngân sách byte bảo thủ thay cho đếm token chính xác. Tối đa 40 phát hiện sơ bộ trong prompt và 5.000 token đầu ra mỗi yêu cầu. Phần thiếu được ghi nhận, không được duyệt.
-- Xác thực sessionId, snapshotSha256, ID từng phần, file và dòng, lưu model, mục đích, gaps, phạm vi, nguồn và mức cao nhất. AI không thể ghi quyết định. Xem schema trong src/review.ts và src/policy.ts.
+- Luôn thử AI sau quét kể cả khi không có issue. Chỉ đọc packet trong phiên được người dùng cho phép. Chặn cả file nếu nghi có bí mật, nhị phân hoặc không đọc được. Lọc heuristic không phát hiện được mọi bí mật. Không đưa nguồn riêng tư chưa được phép vào cuộc trò chuyện.
+- Chia mỗi phần tối đa 6.000 đơn vị UTF-16, tối đa bốn phần/yêu cầu và 192.000 byte nội dung mỗi lượt review. Đây là ngân sách byte bảo thủ thay cho đếm token chính xác. Tối đa 40 phát hiện sơ bộ trong prompt và 65.536 byte JSON mỗi lần submit. Phần thiếu được ghi nhận, không được duyệt.
+- Xác thực sessionId, snapshotSha256, stage, packetId, ID từng phần, file và dòng, lưu nhãn phiên, mục đích, gaps, phạm vi, nguồn và mức cao nhất. Schema submit không nhận quyết định. Chỉ ghi các phần đã đọc trọn, yêu cầu gaps cho phần còn thiếu. Xem schema trong src/review.ts và src/policy.ts.
 - YES khi có bằng chứng thực thi từ manifest, nội dung, scanner hoặc AI. Chạy lượt review thứ hai với nguyên tắc focused review đã kiểm hash từ Cloudflare. Đây là cùng model với hướng dẫn khác. NO chỉ khi đủ bằng chứng, ghi SKIPPED_NO_CODE. UNKNOWN ngăn phê duyệt. Không chạy workflow full audit.
 - Cloudflare security-audit-skill ghim ff8913ca900023b4b50b7d0db54fb9c321d7d29f. Chỉ lấy phần Require a boundary and result từ SKILL.md, không chạy script đi kèm.
 
 ## M6 — Báo cáo và quyết định
 
-Luồng QUARANTINED → SCANNED → PENDING → CLOSED. Resume đọc lại báo cáo đã hoàn tất. Khi có lỗi review, tạo phiên mới sau khi khắc phục. Chỉ duyệt REVIEW hoặc NO_FINDINGS đầy đủ có reviewer thật, qua hộp thoại Windows mặc định No. Từ chối sai hash, sai phiên và quyết định lặp. Hết hạn hoặc thay đổi làm mất hiệu lực. Xóa snapshot và giữ biên nhận tối thiểu. Linux chưa hỗ trợ xác nhận. Hộp thoại không xác thực danh tính cấp hệ điều hành.
+Luồng QUARANTINED → SCANNED (AWAITING_CODEX trong lúc chờ) → PENDING → CLOSED. Resume đọc lại báo cáo đã hoàn tất. Khi có lỗi review, tạo phiên mới sau khi khắc phục. Chỉ duyệt REVIEW hoặc NO_FINDINGS đầy đủ có reviewer thật, qua hộp thoại Windows mặc định No. Từ chối sai hash, sai phiên và quyết định lặp. Hết hạn hoặc thay đổi làm mất hiệu lực. Xóa snapshot và giữ biên nhận tối thiểu. Linux chưa hỗ trợ xác nhận. Hộp thoại không xác thực danh tính cấp hệ điều hành.
 
 ## Nghiệm thu
 
-Chạy npm ci, npm run build, npm test, npm run test:integration. Chỉ chạy npm run test:live khi có quyền gửi fixture và khóa API. Thử prompt tự nhiên, gọi rõ skill, không tạo phiên cho câu hỏi lý thuyết. Kiểm tra các nhánh quyết định, JSON sai, thiếu file, lỗi scanner, timeout, hủy, thay nội dung, Unicode, liên kết, chạy song song và cleanup. Báo riêng những bước chưa xác minh trong PROGRESS.md.
+Chạy npm ci, npm run build, npm test, npm run test:integration. Chạy npm run test:handoff để kiểm tra giao thức bằng phản hồi fixture. Thử prompt tự nhiên, gọi rõ skill, không tạo phiên cho câu hỏi lý thuyết. Kiểm tra các nhánh quyết định, JSON sai, thiếu file, lỗi scanner, timeout, hủy, thay nội dung, Unicode, liên kết, chạy song song và cleanup. Báo riêng những bước chưa xác minh trong PROGRESS.md.

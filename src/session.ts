@@ -14,7 +14,13 @@ import {
   type Snapshot,
 } from "./intake.js";
 import { scanSnapshot, type ScanReport } from "./scan.js";
-import { review, type Reviewer } from "./review.js";
+import {
+  review,
+  Exchange,
+  AwaitReview,
+  type Submission,
+  type Reviewer,
+} from "./review.js";
 import { z } from "zod";
 
 const idPattern =
@@ -26,6 +32,7 @@ type State = {
   expiresAt: number;
   source?: string;
   scan?: ScanReport;
+  answers?: Submission[];
   report?: Final;
   state: "QUARANTINED" | "SCANNED" | "PENDING" | "CLOSED";
   decision: "PENDING" | "APPROVED" | "REJECTED" | "EXPIRED";
@@ -132,8 +139,13 @@ export function start(input: string) {
     throw e;
   }
 }
-export async function resume(id: string, provider?: Reviewer) {
+export async function resume(
+  id: string,
+  provider?: Reviewer,
+  request?: { packet?: boolean; submit?: unknown },
+) {
   return locked(id, async (home, state) => {
+    if (request) check(state.state === "SCANNED" && !provider, "WRONG_STAGE");
     if (state.state === "CLOSED") return state;
     if (Date.now() >= state.expiresAt) return close(home, state, "EXPIRED");
     const s = verify(home, state);
@@ -144,12 +156,37 @@ export async function resume(id: string, provider?: Reviewer) {
     }
     if (state.state === "SCANNED") {
       check(state.scan?.snapshotSha256 === s.hash, "SCAN_MISMATCH");
-      state.report = await review(
-        id,
-        verify(home, state),
-        state.scan,
-        provider,
-      );
+      const bridge = new Exchange(state.answers, request?.submit);
+      try {
+        state.report = await review(
+          id,
+          verify(home, state),
+          state.scan,
+          provider ?? bridge,
+        );
+        check(bridge.incoming === undefined, "WRONG_STAGE");
+      } catch (err) {
+        if (!(err instanceof AwaitReview)) throw err;
+        check(bridge.incoming === undefined, "WRONG_STAGE");
+        if (request?.submit !== undefined) {
+          state.answers = bridge.accepted;
+          save(home, state);
+        }
+        const { packet, packetId, focus } = err;
+        return {
+          sessionId: id,
+          snapshotSha256: s.hash,
+          state: "AWAITING_CODEX" as const,
+          stage: packet.stage,
+          packetId,
+          decision: state.decision,
+          expiresAt: state.expiresAt,
+          nextAction: "READ_PACKET",
+          preliminaryVerdict: state.scan.verdict,
+          ...(request?.packet ? { packet, focus } : {}),
+        };
+      }
+      delete state.answers;
       verify(home, state);
       state.state = "PENDING";
       delete state.scan;
@@ -178,7 +215,7 @@ function eligible(r: Final) {
     r.complete &&
     (r.verdict === "NO_FINDINGS" || r.verdict === "REVIEW") &&
     r.ai.status === "DONE" &&
-    r.ai.model !== "test" &&
+    r.ai.model === "codex-current-session" &&
     (r.executable.value === "NO"
       ? r.cloudflare.status === "SKIPPED_NO_CODE"
       : r.executable.value === "YES" && r.cloudflare.status === "DONE")

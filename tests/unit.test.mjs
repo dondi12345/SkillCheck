@@ -147,11 +147,8 @@ for (const mode of [
     if (mode === "NO") assert.equal(r.cloudflare.status, "SKIPPED_NO_CODE");
   });
 }
-test("missing key, no remote opt-in", async () => {
-  delete process.env.SKILLCHECK_ALLOW_REMOTE;
-  const result = await review("session", s, ok);
-  assert.equal(result.verdict, "INCONCLUSIVE");
-  assert.deepEqual(result.ai.gaps, ["REMOTE_DISABLED"]);
+test("no provider waits for Codex", async () => {
+  await assert.rejects(review("session", s, ok), /AWAITING_CODEX/);
 });
 test("embedded command, opaque, secret and size budget", async (t) => {
   const folder = fs.mkdtempSync("test-local-");
@@ -179,42 +176,4 @@ test("embedded command, opaque, secret and size budget", async (t) => {
     );
     assert.equal(result.executable.value, value);
   }
-});
-test("Responses API boundary with fake transport", async (t) => {
-  const original = process.env.OPENAI_API_KEY,
-    allow = process.env.SKILLCHECK_ALLOW_REMOTE;
-  process.env.OPENAI_API_KEY = "fixture-only";
-  process.env.SKILLCHECK_ALLOW_REMOTE = "1";
-  t.after(() => {
-    for (const [k, v] of [
-      ["OPENAI_API_KEY", original],
-      ["SKILLCHECK_ALLOW_REMOTE", allow],
-    ]) {
-      if (v === undefined) delete process.env[k];
-      else process.env[k] = v;
-    }
-  });
-  t.mock.method(globalThis, "fetch", async (url, opts) => {
-    assert.equal(url, "https://api.openai.com/v1/responses");
-    const body = JSON.parse(opts.body);
-    assert.deepEqual(body.tools, []);
-    assert.equal(body.tool_choice, "none");
-    assert.equal(body.store, false);
-    assert.equal(body.text.format.strict, true);
-    return Response.json({
-      status: "completed",
-      output: [
-        {
-          type: "message",
-          content: [
-            {
-              type: "output_text",
-              text: JSON.stringify(response(JSON.parse(body.input))),
-            },
-          ],
-        },
-      ],
-    });
-  });
-  assert.equal((await review("foo", s, ok)).verdict, "NO_FINDINGS");
 });
