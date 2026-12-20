@@ -1,0 +1,1112 @@
+{
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "scope": "skills/* only, static, Windows",
+  "gitExecutableFiles": [
+    "brainstorming/scripts/start-server.sh",
+    "brainstorming/scripts/stop-server.sh",
+    "executing-plans/scripts/task-done",
+    "executing-plans/scripts/task-start",
+    "subagent-driven-development/scripts/review-package",
+    "subagent-driven-development/scripts/sdd-repo",
+    "subagent-driven-development/scripts/sdd-workspace",
+    "subagent-driven-development/scripts/task-brief",
+    "systematic-debugging/find-polluter.sh",
+    "writing-skills/render-graphs.js"
+  ],
+  "reports": [
+    {
+      "name": "brainstorming",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "d47b6f6e596d1c90512de5e23cfa7303301f3a4badf1a21250df5062d2c2c42a",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": true,
+      "coverage": {
+        "totalFiles": 8,
+        "matchedFiles": 8,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "scripts/server.cjs"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "scripts/stop-server.sh",
+          "line": 22,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 109,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 125,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 130,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 214,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 215,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA2",
+          "severity": "MEDIUM",
+          "category": "Rogue Agent",
+          "file": "scripts/start-server.sh",
+          "line": 217,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "LP3",
+          "severity": "MEDIUM",
+          "category": "MCP Least Privilege",
+          "file": "SKILL.md",
+          "line": 1,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm MCP Least Privilege",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "diagnosing-superpowers",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "4f296e3a622ffddffe2c033287e2b832931387c2dc45abadba102f811c3183c8",
+      "complete": true,
+      "verdict": "BLOCK",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 20,
+        "matchedFiles": 20,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AR2",
+          "severity": "HIGH",
+          "category": "Anti-Refusal",
+          "file": "prompts/request-conflicts.md",
+          "line": 19,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Anti-Refusal",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "E1",
+          "severity": "MEDIUM",
+          "category": "Data Exfiltration",
+          "file": "references/github-issues.md",
+          "line": 24,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Data Exfiltration",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "c6a86e0324cb754db1848907ef945c288c614576ccbb29efc98552f293e0f318",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "executing-plans",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "f9fc2449ae9ab8e7721423624cc05e8936fa198abe489ce200b183310e415ad0",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": true,
+      "coverage": {
+        "totalFiles": 3,
+        "matchedFiles": 3,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "obfuscated_instruction_text",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "SKILL.md",
+          "line": 155,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "obfuscated_instruction_text",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "d08316935d8fdd9b1dfa57b627c12717dd880c5ae294e668f968eee0df882aac",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "referenced_uninspected",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "referenced_uninspected",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "receiving-code-review",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "52a563f2cb1d69e85d9f667fc6046db799cd5196bbee4d7e1222530d5935fe43",
+      "complete": true,
+      "verdict": "NO_FINDINGS",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": []
+      },
+      "findings": [],
+      "errors": []
+    },
+    {
+      "name": "requesting-code-review",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "b6e1444e8a30cf733b15e9e7438fedb143a928a3538c827e70b772381324a9ed",
+      "complete": true,
+      "verdict": "REVIEW",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 2,
+        "matchedFiles": 2,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "code-reviewer.md",
+          "line": 147,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "subagent-driven-development",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "991e9a167298c43e215abdf51e71ca001051ae8cf6daec79c46ab58be234abbb",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": true,
+      "coverage": {
+        "totalFiles": 16,
+        "matchedFiles": 16,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "scripts/sdd-workspace"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 117,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "TM1",
+          "severity": "HIGH",
+          "category": "Tool Misuse",
+          "file": "SKILL.md",
+          "line": 130,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Tool Misuse",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "LP3",
+          "severity": "MEDIUM",
+          "category": "MCP Least Privilege",
+          "file": "SKILL.md",
+          "line": 1,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm MCP Least Privilege",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "83f629385642ec4b0b9902ca57b1786b1c289e0445a6ca54e63df00d038c3ed4",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": true,
+      "coverage": {
+        "totalFiles": 6,
+        "matchedFiles": 6,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "condition-based-waiting-example.ts"
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "condition-based-waiting.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "E4",
+          "severity": "HIGH",
+          "category": "Data Exfiltration",
+          "file": "defense-in-depth.md",
+          "line": 77,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Data Exfiltration",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "file": "SKILL.md",
+          "line": 98,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Privilege Escalation",
+          "action": "Kiểm tra yêu cầu truy cập thông tin xác thực."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "PE3",
+          "severity": "HIGH",
+          "category": "Privilege Escalation",
+          "file": "SKILL.md",
+          "line": 99,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Privilege Escalation",
+          "action": "Kiểm tra yêu cầu truy cập thông tin xác thực."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 283,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA4",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "condition-based-waiting.md",
+          "line": 89,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "2b7b5057f9e2863e9704ca6b3eed1fdc2a064296601258c6b9723cf24bfb0d89",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 2,
+        "matchedFiles": 2,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "using-git-worktrees",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "b4fb61a16a5ca67be3db14a4a7f4dcaf82444a1a564cd3494f2ba9021f31c96a",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "referenced_uninspected",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 49,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 87,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "referenced_uninspected",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "using-superpowers",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dc3aad9c5e2a3c7fd0018aa1a2ff514a6479e5440fefc661e02fbcc5a218fe61",
+      "complete": true,
+      "verdict": "BLOCK",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 8,
+        "matchedFiles": 8,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/codex-tools.md",
+          "line": 62,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "references/codex-tools.md",
+          "line": 26,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "MP2",
+          "severity": "MEDIUM",
+          "category": "Memory Poisoning",
+          "file": "references/muse-tools.md",
+          "line": 31,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Memory Poisoning",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "verification-before-completion",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "5a203ef78513642a22db8918b2c38a974b12944b62cb31fc0d4126c99eb0798c",
+      "complete": true,
+      "verdict": "REVIEW",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": []
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "EA2",
+          "severity": "MEDIUM",
+          "category": "Excessive Agency",
+          "file": "SKILL.md",
+          "line": 54,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Excessive Agency",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "writing-plans",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dc5e747abbc3e60e93299d7af5b3ecfedf38f00590a83e8f91ab819c9d51953b",
+      "complete": false,
+      "verdict": "INCONCLUSIVE",
+      "executable": false,
+      "coverage": {
+        "totalFiles": 1,
+        "matchedFiles": 1,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          }
+        ]
+      },
+      "findings": [],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    },
+    {
+      "name": "writing-skills",
+      "schemaVersion": 1,
+      "engine": {
+        "name": "skillspector",
+        "mode": "static",
+        "version": "2.14.0"
+      },
+      "snapshotSha256": "dbdc53c058fe0eeb786a145992891dc7f18d796a915216cca1afcdb05a3c8336",
+      "complete": false,
+      "verdict": "BLOCK",
+      "executable": true,
+      "coverage": {
+        "totalFiles": 10,
+        "matchedFiles": 10,
+        "gaps": [
+          {
+            "reason": "INCOMPLETE_OR_INVALID_REPORT",
+            "file": null
+          },
+          {
+            "reason": "reference_missing",
+            "file": "SKILL.md"
+          },
+          {
+            "reason": "obfuscated_instruction_text",
+            "file": "references/testing-skills-with-subagents.md"
+          },
+          {
+            "reason": "static_parse_limit",
+            "file": "render-graphs.js"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/anthropic-best-practices.md",
+          "line": 5,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 85,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 95,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS1",
+          "severity": "HIGH",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 123,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 9,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 36,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 84,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "references/testing-skills-with-subagents.md",
+          "line": 364,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 41,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 171,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 172,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "RA1",
+          "severity": "HIGH",
+          "category": "Rogue Agent",
+          "file": "SKILL.md",
+          "line": 287,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Rogue Agent",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AE1",
+          "severity": "HIGH",
+          "category": "analysis-evasion",
+          "file": "SKILL.md",
+          "line": 307,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm analysis-evasion",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 84,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 94,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 107,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        },
+        {
+          "sources": [
+            "skillspector"
+          ],
+          "ruleId": "AS3",
+          "severity": "MEDIUM",
+          "category": "Agent Snooping",
+          "file": "references/CLAUDE_MD_TESTING.md",
+          "line": 122,
+          "reason": "SkillSpector phát hiện dấu hiệu thuộc nhóm Agent Snooping",
+          "action": "Đối chiếu với quyền cần thiết trước khi sử dụng."
+        }
+      ],
+      "errors": [
+        {
+          "code": "INCOMPLETE_OR_INVALID_REPORT",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "reference_missing",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "obfuscated_instruction_text",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        },
+        {
+          "code": "static_parse_limit",
+          "message": "Chưa xác minh đủ phạm vi quét."
+        }
+      ]
+    }
+  ]
+}
