@@ -57,9 +57,9 @@ try {
         r.coverage.gaps.map((g) => g.reason).slice(0, 3),
       );
     }
-    fs.mkdirSync("reports", { recursive: true });
+    fs.mkdirSync(path.join(root, ".local/reports"), { recursive: true });
     fs.writeFileSync(
-      "reports/superpowers.json",
+      path.join(root, ".local/reports/superpowers.json"),
       JSON.stringify(
         {
           commit,

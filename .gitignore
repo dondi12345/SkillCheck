@@ -28,3 +28,7 @@ imported-skills/
 
 # Machine-specific MCP paths and client settings
 /.codex/config.toml
+
+# Local reports and per-user Claude permissions
+/reports/
+/.claude/settings.local.json

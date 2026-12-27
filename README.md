@@ -1,4 +1,4 @@
-# SkillCheck
+# SkillCheck v1
 
 Review a public GitHub skill repository or a downloaded folder before installing anything. SkillCheck snapshots each discovered skill, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the AI assistant you already have open**. No separate API key, model configuration, or background service is required.
 
@@ -147,21 +147,24 @@ Keep downloaded bundles under `.local/imports/` and any separately installed bun
 
 - Use a stationary local directory outside auto-loaded skill locations. Limits are 200 files, 600 entries, depth 12, 1,000,000 bytes per file and 5 MiB total. Archives, non-GitHub URLs, nested skills, symlinks, junctions and multi-linked files are outside the supported input scope.
 - Keep `.local/sessions` private. It can contain source copies. The scanner uses a minimal environment and a timeout. A child process is not an operating-system network sandbox.
-- SkillCheck makes no model API requests. Filtered text becomes part of your current Codex conversation. Secret detection is heuristic. Only review content you are allowed to share with that session.
-- The active Codex session retains its normal tools. Read-only review is a workflow rule, not an enforced tool sandbox. Packet checks bind data to the current workflow but do not authenticate the reviewer or defend against a malicious process with the same account permissions.
+- SkillCheck makes no model API requests. Filtered text becomes part of your current assistant conversation. Secret detection is heuristic. Only review content you are allowed to share with that session.
+- The active assistant retains its normal tools. Read-only review is a workflow rule, not an enforced tool sandbox. Packet checks bind data to the current workflow but do not authenticate the reviewer or defend against a malicious process with the same account permissions.
 - Windows is the tested platform. Some restricted environments prevent safe file access, resulting in incomplete scans. Linux is unverified and does not support the approval dialog. For Linux setup, use `python3.12 -m venv .venv` and `.venv/bin/python -m pip install skillspector==2.14.0`, then use `npm` in place of `npm.cmd`.
 
-## Tests and example report
+## Testing v1
+
+Run the following commands after setup.
 
 ```powershell
 npm.cmd test
 npm.cmd run test:integration
 npm.cmd run test:handoff
 npm.cmd run test:mcp
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/setup.windows.ps1
 ```
 
-The integration, MCP and handoff suites need the scanner. Set up Cloudflare guidance before running the handoff suite. Automated tests use fixture answers to check the protocol. The [Superpowers review](reports/superpowers-codex.md) records a separate review by the running Codex session, including incomplete readings. The [static baseline](reports/superpowers.md) and [normalized review JSON](reports/superpowers-codex.json) are available for comparison.
+The integration, MCP and handoff suites need the scanner. The handoff suite also needs the verified Cloudflare guidance. Automated tests use recorded examples to check the protocol. Live reviews always require fresh evidence from the active assistant.
 
-See the [implementation plan](SkillCheck_V1_Codex.md) and [verification log](PROGRESS.md) for design details and limitations.
+For the optional Superpowers regression, place a Git clone containing commit `522986dabe61efd8bee711a6ffe30df679cf6195` under `.local/superpowers-git`. Run `node scripts/superpowers.mjs --mcp` to replay the matching test fixture. Output stays under `.local/reports/`.
 
-See the [MCP regression report](reports/superpowers-mcp.md) for the 15-skill Superpowers run and the separate live review.
+The [design notes](docs/SkillCheck_V1_Codex.md) and [development log](docs/PROGRESS.md) document the original implementation.

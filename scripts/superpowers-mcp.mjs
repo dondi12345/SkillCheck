@@ -6,7 +6,7 @@ import { connect } from "./mcp-client.mjs";
 import { root } from "../dist/intake.js";
 import { decide } from "../dist/session.js";
 const baseline = JSON.parse(
-  fs.readFileSync(path.join(root, "reports/superpowers-codex.json"), "utf8"),
+  fs.readFileSync(path.join(root, "tests/fixtures/superpowers-codex.json"), "utf8"),
 );
 export async function verifyMcp(dir) {
   const mcp = await connect([dir]);
@@ -82,8 +82,9 @@ export async function verifyMcp(dir) {
       await decide(sessionId, snapshotSha256, false);
     }
     assert.equal(rows.length, 15);
+    fs.mkdirSync(path.join(root, ".local/reports"), { recursive: true });
     fs.writeFileSync(
-      path.join(root, "reports/superpowers-mcp.json"),
+      path.join(root, ".local/reports/superpowers-mcp.json"),
       JSON.stringify(
         {
           commit: baseline.commit,
