@@ -18,3 +18,9 @@
 - SDK client đọc cấu hình đã tạo và liệt kê đủ năm tool. Chưa xác minh tự nạp trong Codex Desktop ở phiên mới.
 - Build và 34/34 test đạt. Kiểm tra dependency sản xuất không còn cảnh báo sau khi nâng Zod.
 - 15 skill Superpowers, 81 đường dẫn khớp. Quét mới và phát lại nhận xét cũ theo hash qua 59 packet. Review mới riêng verification-before-completion qua MCP, kết quả REVIEW, PENDING. Xem reports/superpowers-mcp.md.
+
+## 27/12/2026 — Kiểm tra bằng URL GitHub
+
+- AGENTS.md, CLAUDE.md và skill điều phối mô tả cách xử lý một câu yêu cầu, tự chọn công cụ, review từng skill và báo cáo theo ngôn ngữ người dùng. Cấu hình .mcp.json khởi động được 7 tool qua SDK.
+- GitHub công khai qua Git HTTPS không dùng token, không checkout. Thử nghiệm với URL obra/superpowers.git ghim 522986dabe61efd8bee711a6ffe30df679cf6195. Đã quét tĩnh mới 15 skill, 81 file và kiểm tra tổng hợp báo cáo bằng cách phát lại bằng chứng trên cùng hash trong kiểm thử. Kết quả 7 BLOCK, 5 INCONCLUSIVE, 2 REVIEW và 1 NO_FINDINGS. Không có lượt đọc AI toàn bộ mới.
+- Build và 39/39 bài kiểm thử đạt. Đã kiểm tra tiếp tục batch qua terminal. Chưa kiểm chứng tự kích hoạt trong giao diện Claude Code, Codex Desktop hay ChatGPT web. Không tạo tunnel, không đăng ký ứng dụng công khai.

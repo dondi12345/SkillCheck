@@ -237,7 +237,7 @@ export async function review(
   async function run(stage: Stage, skip?: "SKIPPED_NO_CODE" | "UNRESOLVED") {
     const step: Step = {
       status: skip ?? "DONE",
-      model: provider instanceof Exchange ? "codex-current-session" : "test",
+      model: provider instanceof Exchange ? "active-assistant" : "test",
       commit: stage === "cloudflare" ? commit : undefined,
       snapshotSha256: s.hash,
       findings: [],

@@ -2,7 +2,7 @@
 
 ## Mục tiêu và giới hạn
 
-Nhận một thư mục local đứng yên có SKILL.md ở gốc. Cách ly, kiểm kê, quét tĩnh, review nội dung, phân loại và chờ người dùng. Không cài, chạy, giải nén hoặc tự nạp skill. URL, quét nhiều skill cùng lúc và review toàn bộ repo nằm ngoài giao diện import. Thử nghiệm Superpowers dùng công cụ riêng để chuẩn bị từng thư mục từ Git blob, không checkout.
+Nhận một thư mục local đứng yên có SKILL.md ở gốc. Cách ly, kiểm kê, quét tĩnh, review nội dung, phân loại và chờ người dùng. Không cài, chạy, giải nén hoặc tự nạp skill. Import local giữ phạm vi một thư mục. Hai công cụ MCP skillcheck_github và skillcheck_next hỗ trợ URL gốc GitHub công khai, ghim HEAD, duyệt từng skill và tổng hợp báo cáo. Không checkout hay phân tích toàn bộ repo.
 
 ## M0 và M0.5 — Kiểm chứng nền tảng
 

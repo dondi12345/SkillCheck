@@ -68,7 +68,7 @@ for (const fixture of ["basic", "code", "review"])
       r = cli("submit", id, 0, answer(cli("packet", id, 4)));
       assert.equal(r.cloudflare.status, "DONE");
     }
-    assert.equal(r.ai.model, "codex-current-session");
+    assert.equal(r.ai.model, "active-assistant");
     assert.equal(r.decision, "PENDING");
     assert.equal(r.state, "PENDING");
     assert.equal(r.verdict, fixture === "review" ? "BLOCK" : "NO_FINDINGS");

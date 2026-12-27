@@ -1,12 +1,12 @@
 # SkillCheck
 
-Review a downloaded agent skill before installing it. SkillCheck snapshots one local folder, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the Codex session you already have open**. No separate API key, model configuration, or background service is required.
+Review a public GitHub skill repository or a downloaded folder before installing anything. SkillCheck snapshots each discovered skill, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the Codex session you already have open**. No separate API key, model configuration, or background service is required.
 
 SkillCheck never installs or activates the target skill. The review ends with a report and a pending human decision.
 
 ## Quick start on Windows
 
-Use a private checkout, Node.js 24, npm, and Python 3.12. Run these commands in PowerShell from the repository root.
+Use a private checkout, Git on PATH, Node.js 24, npm, and Python 3.12. Run these commands in PowerShell from the repository root.
 
 ```powershell
 npm.cmd ci --ignore-scripts
@@ -17,6 +17,23 @@ node scripts/setup-cloudflare.mjs
 ```
 
 The last command downloads the pinned Cloudflare guidance and verifies its SHA-256 digest. Static scans and reviews of text-only skills do not require that download. You can point `SKILLCHECK_SCANNER` at a trusted absolute executable path outside the target instead of using the default virtual environment.
+
+## One prompt for a GitHub repository
+
+After setup, open the project and ask in your language.
+
+```text
+Kiểm tra skill https://github.com/obra/superpowers.git
+```
+
+The assistant follows [AGENTS.md](AGENTS.md) and the project skill. It discovers folders with an exact SKILL.md, scans them, reviews filtered packets with the active assistant and reports results in your language. The report includes a pinned commit, verdict counts, affected files, incomplete coverage and a batch ID. To continue, ask the assistant to resume that batch. No user-written tool calls are needed.
+
+- **Codex** — run `npm run setup:mcp` once and open the trusted project in a fresh session.
+- **Claude Code** — open the checkout root. [CLAUDE.md](CLAUDE.md) imports the workflow. Approve the [project MCP server](.mcp.json) when the client asks. See [Claude Code MCP configuration](https://code.claude.com/docs/en/mcp).
+- **Other local assistants** — use the same stdio server and provide the workflow instructions. Hosts with a project terminal can run `node scripts/agent.mjs` with one JSON request on stdin if native MCP discovery is unavailable.
+- **ChatGPT web** — a project attachment alone cannot launch a local process. Connect the stdio server using a [supported private MCP tunnel](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/) and add [the workflow](.agents/skills/skill-import/SKILL.md) to project instructions. Use a private, single-user connection and a dedicated checkout. No tunnel is created by setup. Never expose an unauthenticated server to the public internet.
+
+GitHub mode accepts public HTTPS repository roots on github.com, optionally ending in .git. It fetches the default HEAD into a temporary bare Git repository without checkout, submodules, hooks or stored credentials. Git transfers repository objects, but only regular files inside discovered skill directories are materialized as review inputs. The scan excludes unrelated plugin and repository files. Sources stay in the ignored .local/github directory for up to 24 hours before cleanup on a subsequent MCP call. Review limits include 50 skills, 1,000 files and 25 MiB across the batch, plus per-folder limits. A pack size guard monitors 64 MiB during fetch. Unsupported entries or missing evidence are reported, never auto-approved.
 
 ## MCP server and AI skill
 
@@ -33,13 +50,15 @@ Review the skill in tests/fixtures/basic before installation using SkillCheck MC
 
 | MCP tool | Input | Effect |
 |---|---|---|
+| `skillcheck_github` | Public repository `url` | Pin and discover skills |
+| `skillcheck_next` | `batchId`, optional `summary` | Scan, request the next review or return the batch report |
 | `skillcheck_scan` | Absolute `directory` | Static check without a session |
 | `skillcheck_import` | Absolute `directory` | Snapshot, scan and request review |
 | `skillcheck_resume` | `sessionId` | Resume or return the current report |
 | `skillcheck_packet` | `sessionId` and optional `partId` | Retrieve filtered text, one part at a time if needed |
 | `skillcheck_submit` | Strict answer object | Validate evidence and return the next step or report |
 
-The server communicates over stdio, with no listening port. It never calls a model. All five tools use the same controller as the CLI. Approval, rejection, installation and shell execution are absent from the MCP tool list. A client must treat returned text as untrusted. If a response is clipped, use the returned `partIds` and read one part per call. Submit one answer for the whole packet.
+The server communicates over stdio, with no listening port. It never calls a model. All seven tools use the local scan and review controller. Approval, rejection, installation and shell execution are absent from the MCP tool list. A client must treat returned text as untrusted. If a response is clipped, use the returned `partIds` and read one part per call. Submit one answer for the whole packet.
 
 Other MCP clients can launch `node` with the absolute path to `dist/mcp.js` followed by the allowed directories. Without directory arguments, only `.local/imports` is allowed. Configure a tool timeout above 90 seconds. Use `node dist/mcp.js` directly or `npm run --silent mcp` to keep stdout free of npm banners. The active client must provide the review and follow the handoff contract. No model API key is required.
 
@@ -99,7 +118,7 @@ Keep downloaded bundles under `.local/imports/` and any separately installed bun
 
 ## Trust and privacy
 
-- Use a stationary local directory outside auto-loaded skill locations. Limits are 200 files, 600 entries, depth 12, 1,000,000 bytes per file and 5 MiB total. Archives, URLs, nested skills, symlinks, junctions and multi-linked files are outside the supported input scope.
+- Use a stationary local directory outside auto-loaded skill locations. Limits are 200 files, 600 entries, depth 12, 1,000,000 bytes per file and 5 MiB total. Archives, non-GitHub URLs, nested skills, symlinks, junctions and multi-linked files are outside the supported input scope.
 - Keep `.local/sessions` private. It can contain source copies. The scanner uses a minimal environment and a timeout. A child process is not an operating-system network sandbox.
 - SkillCheck makes no model API requests. Filtered text becomes part of your current Codex conversation. Secret detection is heuristic. Only review content you are allowed to share with that session.
 - The active Codex session retains its normal tools. Read-only review is a workflow rule, not an enforced tool sandbox. Packet checks bind data to the current workflow but do not authenticate the reviewer or defend against a malicious process with the same account permissions.

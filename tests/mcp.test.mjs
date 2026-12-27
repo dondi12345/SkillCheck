@@ -20,12 +20,14 @@ function answer(p) {
     findings: [],
   };
 }
-test("MCP advertises only five tools and rejects paths outside its roots", async (t) => {
+test("MCP advertises only seven tools and rejects paths outside its roots", async (t) => {
   const s = await connect([fixtures]);
   t.after(() => s.close());
   const { tools } = await s.client.listTools();
   assert.deepEqual(tools.map((x) => x.name).sort(), [
+    "skillcheck_github",
     "skillcheck_import",
+    "skillcheck_next",
     "skillcheck_packet",
     "skillcheck_resume",
     "skillcheck_scan",
@@ -105,4 +107,61 @@ test("MCP text review skips focused stage and cannot hide HIGH evidence", async 
     assert.equal(r.verdict, sample === "basic" ? "NO_FINDINGS" : "BLOCK");
     await decide(sessionId, snapshotSha256, false);
   }
+});
+
+test("GitHub batch handoff resumes pending skills and fails closed on unsupported entries", async (t) => {
+  const { randomUUID } = await import("node:crypto");
+  const fs = await import("node:fs");
+  const { githubRoot } = await import("../dist/github.js");
+  const { start } = await import("../dist/session.js");
+  const batchId = randomUUID();
+  const home = path.join(githubRoot, batchId);
+  const source = path.join(home, "input-fixture");
+  fs.mkdirSync(source, { recursive: true });
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  fs.copyFileSync(
+    path.join(fixtures, "basic", "SKILL.md"),
+    path.join(source, "SKILL.md"),
+  );
+  const sessionId = start(source);
+  fs.writeFileSync(
+    path.join(home, "batch.json"),
+    JSON.stringify({
+      batchId,
+      repo: "test/example",
+      commit: "a".repeat(40),
+      expiresAt: Date.now() + 60000,
+      jobs: [
+        { name: "demo", sessionId },
+        { name: "unreadable", error: "UNSUPPORTED_ENTRY" },
+      ],
+    }),
+  );
+  const m = await connect([]);
+  t.after(() => m.close());
+  await assert.rejects(
+    m.call("github", { url: "file:///tmp/demo" }),
+    /INVALID_GITHUB_URL/,
+  );
+  assert.equal(
+    (await m.call("next", { batchId, summary: true })).counts.INCONCLUSIVE,
+    2,
+  );
+  assert.equal(
+    (await m.call("next", { batchId })).nextAction,
+    "skillcheck_next",
+  );
+  assert.equal(
+    (await m.call("next", { batchId })).nextAction,
+    "skillcheck_packet",
+  );
+  const p = await m.call("packet", { sessionId });
+  const result = await m.call("submit", answer(p));
+  assert.equal(result.decision, "PENDING");
+  const summary = await m.call("next", { batchId });
+  assert.equal(summary.nextAction, "REPORT");
+  assert.equal(summary.counts.NO_FINDINGS, 1);
+  assert.equal(summary.counts.INCONCLUSIVE, 1);
+  assert.equal(summary.complete, false);
+  await decide(sessionId, p.snapshotSha256, false);
 });

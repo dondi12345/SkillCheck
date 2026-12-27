@@ -225,7 +225,7 @@ function eligible(r: Final) {
     r.complete &&
     (r.verdict === "NO_FINDINGS" || r.verdict === "REVIEW") &&
     r.ai.status === "DONE" &&
-    r.ai.model === "codex-current-session" &&
+    ["active-assistant", "codex-current-session"].includes(r.ai.model) &&
     (r.executable.value === "NO"
       ? r.cloudflare.status === "SKIPPED_NO_CODE"
       : r.executable.value === "YES" && r.cloudflare.status === "DONE")

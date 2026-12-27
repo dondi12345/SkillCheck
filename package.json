@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/github.test.mjs",
     "test:integration": "node --test tests/integration.test.mjs",
     "test:handoff": "node --test tests/handoff.test.mjs",
     "skillcheck": "node dist/cli.js",
