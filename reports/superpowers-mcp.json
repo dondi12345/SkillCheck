@@ -1,0 +1,171 @@
+{
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "method": "Fresh static scans over MCP stdio with replay of matching recorded Codex evidence. No new independent AI audit.",
+  "rows": [
+    {
+      "name": "brainstorming",
+      "files": 8,
+      "matched": 8,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 4,
+        "cloudflare": 4
+      }
+    },
+    {
+      "name": "diagnosing-superpowers",
+      "files": 20,
+      "matched": 20,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 5,
+        "cloudflare": 5
+      }
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "files": 1,
+      "matched": 1,
+      "verdict": "INCONCLUSIVE",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "executing-plans",
+      "files": 3,
+      "matched": 3,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "files": 1,
+      "matched": 1,
+      "verdict": "INCONCLUSIVE",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "receiving-code-review",
+      "files": 1,
+      "matched": 1,
+      "verdict": "NO_FINDINGS",
+      "complete": true,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "requesting-code-review",
+      "files": 2,
+      "matched": 2,
+      "verdict": "REVIEW",
+      "complete": true,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "subagent-driven-development",
+      "files": 16,
+      "matched": 16,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 5,
+        "cloudflare": 5
+      }
+    },
+    {
+      "name": "systematic-debugging",
+      "files": 6,
+      "matched": 6,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 2,
+        "cloudflare": 2
+      }
+    },
+    {
+      "name": "test-driven-development",
+      "files": 2,
+      "matched": 2,
+      "verdict": "INCONCLUSIVE",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "using-git-worktrees",
+      "files": 1,
+      "matched": 1,
+      "verdict": "INCONCLUSIVE",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "using-superpowers",
+      "files": 8,
+      "matched": 8,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "verification-before-completion",
+      "files": 1,
+      "matched": 1,
+      "verdict": "REVIEW",
+      "complete": true,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 1
+      }
+    },
+    {
+      "name": "writing-plans",
+      "files": 1,
+      "matched": 1,
+      "verdict": "INCONCLUSIVE",
+      "complete": false,
+      "packets": {
+        "ai": 1,
+        "cloudflare": 0
+      }
+    },
+    {
+      "name": "writing-skills",
+      "files": 10,
+      "matched": 10,
+      "verdict": "BLOCK",
+      "complete": false,
+      "packets": {
+        "ai": 4,
+        "cloudflare": 4
+      }
+    }
+  ]
+}

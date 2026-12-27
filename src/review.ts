@@ -58,7 +58,7 @@ type Packet = {
 };
 export type Reviewer = (packet: Packet) => Promise<unknown>;
 
-const submission = reply.extend({
+export const submission = reply.extend({
   stage: z.enum(["ai", "cloudflare"]),
   packetId: z.string(),
 });

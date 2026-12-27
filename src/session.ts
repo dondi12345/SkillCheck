@@ -142,15 +142,25 @@ export function start(input: string) {
 export async function resume(
   id: string,
   provider?: Reviewer,
-  request?: { packet?: boolean; submit?: unknown },
+  request?: {
+    packet?: boolean;
+    submit?: unknown;
+    authorize?: (source: string) => string;
+    signal?: AbortSignal;
+  },
 ) {
   return locked(id, async (home, state) => {
-    if (request) check(state.state === "SCANNED" && !provider, "WRONG_STAGE");
+    if (request?.packet || request?.submit !== undefined)
+      check(state.state === "SCANNED" && !provider, "WRONG_STAGE");
+    if (request?.authorize) {
+      check(state.source, "SOURCE_UNAVAILABLE");
+      request.authorize(state.source);
+    }
     if (state.state === "CLOSED") return state;
     if (Date.now() >= state.expiresAt) return close(home, state, "EXPIRED");
     const s = verify(home, state);
     if (state.state === "QUARANTINED") {
-      state.scan = await scanSnapshot(s);
+      state.scan = await scanSnapshot(s, { signal: request?.signal });
       state.state = "SCANNED";
       save(home, state);
     }

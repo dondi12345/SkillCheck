@@ -11,10 +11,14 @@
     "test": "node --test tests/unit.test.mjs",
     "test:integration": "node --test tests/integration.test.mjs",
     "test:handoff": "node --test tests/handoff.test.mjs",
-    "skillcheck": "node dist/cli.js"
+    "skillcheck": "node dist/cli.js",
+    "mcp": "node dist/mcp.js",
+    "setup:mcp": "node scripts/setup-mcp.mjs",
+    "test:mcp": "node --test tests/mcp.test.mjs"
   },
   "dependencies": {
-    "zod": "3.25.76"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "20.19.25",

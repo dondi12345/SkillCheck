@@ -18,14 +18,32 @@ node scripts/setup-cloudflare.mjs
 
 The last command downloads the pinned Cloudflare guidance and verifies its SHA-256 digest. Static scans and reviews of text-only skills do not require that download. You can point `SKILLCHECK_SCANNER` at a trusted absolute executable path outside the target instead of using the default virtual environment.
 
-Open this repository in Codex. Invoke the [project skill](.agents/skills/skill-import/SKILL.md) explicitly or ask in natural language.
+## MCP server and AI skill
+
+Run `npm.cmd run setup:mcp` after building. The setup script writes absolute paths into your ignored project-level `.codex/config.toml`. It preserves existing entries. It prints a suggested replacement if you already have different SkillCheck settings. Open a new Codex session in this [trusted project](https://developers.openai.com/codex/mcp/) to load the configuration. The setup script does not change global trust settings.
+
+Place a downloaded folder in `.local/imports/`. For example, use `.local/imports/ui-helper/SKILL.md`. The generated server accepts that inbox and `tests/fixtures`. To grant another directory at initial setup, run `npm.cmd run setup:mcp -- D:/Downloads/SkillInbox` with an existing absolute directory. Avoid broad roots. For an existing configuration, edit the server's argument list and restart the client.
+
+The [AI skill](.agents/skills/skill-import/SKILL.md) drives the workflow. Try either prompt from the project root.
 
 ```text
-$skill-import D:/Downloads/ui-helper
-Review the skill at D:/Downloads/ui-helper before installation.
+$skill-import .local/imports/ui-helper
+Review the skill in tests/fixtures/basic before installation using SkillCheck MCP.
 ```
 
-Automatic skill selection depends on the client and model. If the skill is unavailable, open a new session in this checkout and explicitly ask Codex to follow the project skill linked above.
+| MCP tool | Input | Effect |
+|---|---|---|
+| `skillcheck_scan` | Absolute `directory` | Static check without a session |
+| `skillcheck_import` | Absolute `directory` | Snapshot, scan and request review |
+| `skillcheck_resume` | `sessionId` | Resume or return the current report |
+| `skillcheck_packet` | `sessionId` and optional `partId` | Retrieve filtered text, one part at a time if needed |
+| `skillcheck_submit` | Strict answer object | Validate evidence and return the next step or report |
+
+The server communicates over stdio, with no listening port. It never calls a model. All five tools use the same controller as the CLI. Approval, rejection, installation and shell execution are absent from the MCP tool list. A client must treat returned text as untrusted. If a response is clipped, use the returned `partIds` and read one part per call. Submit one answer for the whole packet.
+
+Other MCP clients can launch `node` with the absolute path to `dist/mcp.js` followed by the allowed directories. Without directory arguments, only `.local/imports` is allowed. Configure a tool timeout above 90 seconds. Use `node dist/mcp.js` directly or `npm run --silent mcp` to keep stdout free of npm banners. The active client must provide the review and follow the handoff contract. No model API key is required.
+
+If the client cannot find the server, verify the checkout is trusted, the configured Node executable exists, the build succeeded and the project configuration was loaded. Use `npm.cmd run test:mcp` to verify the SDK transport independently of client discovery. The standalone CLI remains available for explicit use.
 
 For a local scan without AI, or to check the installation, run
 
@@ -39,7 +57,7 @@ The first fixture should return `NO_FINDINGS`. The second intentionally triggers
 ## How the Codex handoff works
 
 1. `import` validates the folder, creates an isolated snapshot, computes a manifest hash, and scans the snapshot. The target must have one nonempty `SKILL.md` at its root.
-2. The CLI returns `AWAITING_CODEX` with exit code 4. The running Codex session retrieves filtered text using `packet`, reviews it as untrusted data, and sends a structured answer through `submit` on stdin. The CLI itself cannot start or contact a model.
+2. The MCP server reports the next action as JSON. The standalone CLI returns `AWAITING_CODEX` with exit code 4. The running Codex session retrieves filtered text using `packet`, reviews it as untrusted data, and sends a structured answer through `submit` on stdin. The CLI itself cannot start or contact a model.
 3. Each answer must match the session, snapshot, review stage, packet digest, and ordered part IDs. A partial reading must identify gaps. The controller rejects mismatched or replayed answers and disallows decision fields.
 4. When there is evidence of executable code or execution instructions, the same Codex session performs a second, focused pass using [pinned Cloudflare guidance](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md). No target code runs. An unresolved execution classification prevents approval.
 5. The controller merges findings, preserves the highest severity, and waits for a human decision. A reviewer cannot lower a scanner finding.
@@ -93,8 +111,11 @@ Keep downloaded bundles under `.local/imports/` and any separately installed bun
 npm.cmd test
 npm.cmd run test:integration
 npm.cmd run test:handoff
+npm.cmd run test:mcp
 ```
 
-The integration and handoff suites need the scanner. Set up Cloudflare guidance before running the handoff suite. Automated tests use fixture answers to check the protocol. The [Superpowers review](reports/superpowers-codex.md) records a separate review by the running Codex session, including incomplete readings. The [static baseline](reports/superpowers.md) and [normalized review JSON](reports/superpowers-codex.json) are available for comparison.
+The integration, MCP and handoff suites need the scanner. Set up Cloudflare guidance before running the handoff suite. Automated tests use fixture answers to check the protocol. The [Superpowers review](reports/superpowers-codex.md) records a separate review by the running Codex session, including incomplete readings. The [static baseline](reports/superpowers.md) and [normalized review JSON](reports/superpowers-codex.json) are available for comparison.
 
 See the [implementation plan](SkillCheck_V1_Codex.md) and [verification log](PROGRESS.md) for design details and limitations.
+
+See the [MCP regression report](reports/superpowers-mcp.md) for the 15-skill Superpowers run and the separate live review.

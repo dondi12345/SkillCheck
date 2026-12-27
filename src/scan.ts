@@ -62,7 +62,7 @@ const issue = z.object({
   }),
 });
 export function normalize(raw: unknown, s?: Snapshot, failure?: string) {
-  const data = z.record(z.unknown()).safeParse(raw).data ?? {};
+  const data = z.record(z.string(),z.unknown()).safeParse(raw).data ?? {};
   const parsed = schema.safeParse(raw);
   const gaps: Gap[] = [],
     findings: Finding[] = [];

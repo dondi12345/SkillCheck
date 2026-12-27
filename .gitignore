@@ -25,3 +25,6 @@ imported-skills/
 !/tests/fixtures/basic/SKILL.md
 !/tests/fixtures/code/SKILL.md
 !/tests/fixtures/review/SKILL.md
+
+# Machine-specific MCP paths and client settings
+/.codex/config.toml

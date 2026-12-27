@@ -40,33 +40,38 @@ try {
     if (mode === "100755") modes.push(name + "/" + file);
   }
   check(skills.size === 15, "UNEXPECTED_COUNT");
-  const reports = [];
-  for (const name of skills) {
-    const r = await scanSkill(path.join(temp, name));
-    reports.push({ name, ...r });
-    console.log(
-      name,
-      r.verdict,
-      r.coverage.matchedFiles,
-      r.coverage.totalFiles,
-      r.findings.map((f) => f.ruleId + "@" + f.line).join(","),
-      r.coverage.gaps.map((g) => g.reason).slice(0, 3),
+  if (process.argv.includes("--mcp")) {
+    const { verifyMcp } = await import("./superpowers-mcp.mjs");
+    await verifyMcp(temp);
+  } else {
+    const reports = [];
+    for (const name of skills) {
+      const r = await scanSkill(path.join(temp, name));
+      reports.push({ name, ...r });
+      console.log(
+        name,
+        r.verdict,
+        r.coverage.matchedFiles,
+        r.coverage.totalFiles,
+        r.findings.map((f) => f.ruleId + "@" + f.line).join(","),
+        r.coverage.gaps.map((g) => g.reason).slice(0, 3),
+      );
+    }
+    fs.mkdirSync("reports", { recursive: true });
+    fs.writeFileSync(
+      "reports/superpowers.json",
+      JSON.stringify(
+        {
+          commit,
+          scope: "skills/* only, static, Windows",
+          gitExecutableFiles: modes,
+          reports,
+        },
+        null,
+        2,
+      ) + "\n",
     );
   }
-  fs.mkdirSync("reports", { recursive: true });
-  fs.writeFileSync(
-    "reports/superpowers.json",
-    JSON.stringify(
-      {
-        commit,
-        scope: "skills/* only, static, Windows",
-        gitExecutableFiles: modes,
-        reports,
-      },
-      null,
-      2,
-    ) + "\n",
-  );
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });
 }
