@@ -1,0 +1,6 @@
+---
+description: Review agent skills with the local SkillCheck project
+alwaysApply: true
+---
+
+For skill checks follow AGENTS.md and .agents/skills/skill-import/SKILL.md at the project root. Use Cursor as the reviewer and select -Client Cursor for setup. Never execute the target.

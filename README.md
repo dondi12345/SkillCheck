@@ -1,10 +1,37 @@
 # SkillCheck
 
-Review a public GitHub skill repository or a downloaded folder before installing anything. SkillCheck snapshots each discovered skill, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the Codex session you already have open**. No separate API key, model configuration, or background service is required.
+Review a public GitHub skill repository or a downloaded folder before installing anything. SkillCheck snapshots each discovered skill, runs NVIDIA SkillSpector 2.14.0 in static mode, and hands filtered evidence to **the AI assistant you already have open**. No separate API key, model configuration, or background service is required.
 
 SkillCheck never installs or activates the target skill. The review ends with a report and a pending human decision.
 
-## Quick start on Windows
+## Start with one message on Windows
+
+1. Open the **SkillCheck checkout folder** in a local AI assistant with terminal access. Choose the folder containing this README and AGENTS.md.
+2. Ask in your own language, for example **“Kiểm tra skill https://github.com/obra/superpowers.git”**.
+3. On first use, review any setup request and allow the items you want installed. The assistant can finish the scan in the same chat. No separate model key is needed.
+
+The project includes instructions for Codex, Claude Code, Gemini CLI, GitHub Copilot and Cursor. Automatic discovery depends on your client's settings. If it misses the instructions, ask it to read AGENTS.md and check the link. A chat without local tools needs a connected server.
+
+The Windows check looks for Git, Node.js 20.17+ with npm, Python 3.12 and the project dependencies. With consent it can use WinGet for missing system tools and install locked packages locally. It builds the server, verifies the Cloudflare download and scans a harmless fixture. Only Codex setup adds a project MCP entry. Existing trust and tool approvals remain under your control. Some Windows installations require administrator approval or a restart after a runtime install.
+
+### What the assistant runs
+
+The readiness check works before Node.js or Python is installed. From the trusted checkout, the assistant runs the following command with the matching client name (`Codex`, `Claude`, `Gemini`, `Copilot`, `Cursor` or `Generic`).
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup.ps1 -Client Codex
+```
+
+| Result | What happens next |
+|---|---|
+| `MISSING_TOOLS` (2) | With permission, add `-InstallTools -Install` to install missing Git, Node.js LTS or Python 3.12 via WinGet and prepare the project. |
+| `SETUP_REQUIRED` (3) | With permission, add `-Install` to prepare the checkout. npm may rebuild node_modules. |
+| `READY` (0) | Use MCP or the terminal client in the same chat. |
+| Other failure | Stop and explain the error. Check network access, client policy and package availability. |
+
+The execution policy option applies only to this PowerShell process. Organization policies still apply. The setup script never grants itself trust or automatic tool approval. To test detection and existing installations, run `tests/setup.windows.ps1` in a prepared checkout.
+
+## Manual setup on Windows
 
 Use a private checkout, Git on PATH, Node.js 24, npm, and Python 3.12. Run these commands in PowerShell from the repository root.
 
@@ -20,7 +47,7 @@ The last command downloads the pinned Cloudflare guidance and verifies its SHA-2
 
 ## One prompt for a GitHub repository
 
-After setup, open the project and ask in your language.
+For a manual setup, open the project and ask in your language.
 
 ```text
 Kiểm tra skill https://github.com/obra/superpowers.git
@@ -73,12 +100,12 @@ node dist/cli.js scan ./tests/fixtures/review --format json
 
 The first fixture should return `NO_FINDINGS`. The second intentionally triggers `BLOCK` with P1 and PE3. Neither fixture contains a real credential.
 
-## How the Codex handoff works
+## How the assistant handoff works
 
 1. `import` validates the folder, creates an isolated snapshot, computes a manifest hash, and scans the snapshot. The target must have one nonempty `SKILL.md` at its root.
-2. The MCP server reports the next action as JSON. The standalone CLI returns `AWAITING_CODEX` with exit code 4. The running Codex session retrieves filtered text using `packet`, reviews it as untrusted data, and sends a structured answer through `submit` on stdin. The CLI itself cannot start or contact a model.
+2. The MCP server reports the next action as JSON. The standalone CLI returns `AWAITING_CODEX` with exit code 4. The running assistant retrieves filtered text using `packet`, reviews it as untrusted data, and sends a structured answer through `submit` on stdin. The CLI itself cannot start or contact a model.
 3. Each answer must match the session, snapshot, review stage, packet digest, and ordered part IDs. A partial reading must identify gaps. The controller rejects mismatched or replayed answers and disallows decision fields.
-4. When there is evidence of executable code or execution instructions, the same Codex session performs a second, focused pass using [pinned Cloudflare guidance](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md). No target code runs. An unresolved execution classification prevents approval.
+4. When there is evidence of executable code or execution instructions, the same assistant performs a second, focused pass using [pinned Cloudflare guidance](https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md). No target code runs. An unresolved execution classification prevents approval.
 5. The controller merges findings, preserves the highest severity, and waits for a human decision. A reviewer cannot lower a scanner finding.
 
 A standalone terminal stops at step 2. Give the session ID to Codex in this repository, for example `$skill-import resume <sessionId>`. The [handoff instructions](.agents/skills/skill-import/SKILL.md) document the JSON contract. Resume continues at the next unanswered packet or returns the completed report.

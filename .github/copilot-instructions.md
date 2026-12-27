@@ -1,0 +1,1 @@
+For skill review requests, read and follow the repository root AGENTS.md and .agents/skills/skill-import/SKILL.md. Use Copilot in agent mode as reviewer and select -Client Copilot for setup. If terminal access is unavailable, explain what is needed.
